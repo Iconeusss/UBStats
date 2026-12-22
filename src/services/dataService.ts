@@ -328,8 +328,8 @@ export async function loadInitialDatasets(): Promise<{
   cubal: CubalDataset;
 }> {
   const [aublRes, cubalRes] = await Promise.all([
-    fetch('/data/aubl-data.json'),
-    fetch('/data/cubal-data.json'),
+    fetch(`${import.meta.env.BASE_URL}data/aubl-data.json`),
+    fetch(`${import.meta.env.BASE_URL}data/cubal-data.json`),
   ]);
   if (!aublRes.ok) throw new Error('无法加载 AUBL 官方快照数据');
   if (!cubalRes.ok) throw new Error('无法加载 CUBAL 数据集');

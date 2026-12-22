@@ -69,7 +69,7 @@ export function Layout({
               className="flex items-center gap-2.5 shrink-0 text-left cursor-pointer group"
             >
               <img
-                src="/favicon.svg"
+                src={`${import.meta.env.BASE_URL}favicon.svg`}
                 alt="Logo"
                 className="w-9 h-9 rounded-xl shadow-lg shadow-indigo-950/50 group-hover:scale-105 transition"
               />
