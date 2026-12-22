@@ -1,0 +1,806 @@
+{
+  "season": "第28届 (2025–26)",
+  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "source": "CUBAL 公开战报整理 + AUBL 官方双栖球队档案联动",
+  "dataDisclaimer": "因旧官网 cuba.edu.cn 已停运且 CUBAL 官方数据封闭于微信/支付宝小程序及商业平台（暂无公开免费 REST API），本数据集绝不虚构任何场均小数数据：5 支双栖球队（清华、北大、太原理工、上海交大、浙江大学）自动联动 AUBL 官方 Sportradar 真实档案；其余球队基于第 28 届及近年公开战报整理已核实的球员名单、位置、身高与代表性高光。未公开的场均项如实标注为 —，你也可在「数据中心」一键导入自定义 JSON/CSV。",
+  "brackets32": [
+    {
+      "division": "东北赛区（直通 6 支）",
+      "teams": [
+        { "name": "清华大学", "rankTag": "全国亚军", "tier": "finalist" },
+        { "name": "北京大学", "rankTag": "全国八强", "tier": "top8" },
+        { "name": "东北师范大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "北京化工大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "吉林大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "北京师范大学", "rankTag": "32强", "tier": "top32" }
+      ]
+    },
+    {
+      "division": "东南赛区（直通 6 支）",
+      "teams": [
+        { "name": "上海交通大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "中国矿业大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "宁波大学", "rankTag": "全国八强", "tier": "top8" },
+        { "name": "华侨大学", "rankTag": "全国八强", "tier": "top8" },
+        { "name": "广州商学院", "rankTag": "全国殿军", "tier": "top4" },
+        { "name": "广东工业大学", "rankTag": "32强", "tier": "top32" }
+      ]
+    },
+    {
+      "division": "西北赛区（直通 6 支）",
+      "teams": [
+        { "name": "太原理工大学", "rankTag": "全国总冠军", "tier": "champion" },
+        { "name": "山西大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "西安交通大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "西北工业大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "山西财经大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "中北大学", "rankTag": "32强", "tier": "top32" }
+      ]
+    },
+    {
+      "division": "西南赛区（直通 6 支）",
+      "teams": [
+        { "name": "湖南师范大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "华中科技大学", "rankTag": "全国八强", "tier": "top8" },
+        { "name": "湖南工业大学", "rankTag": "全国季军", "tier": "top4" },
+        { "name": "武汉理工大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "广西大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "湖北工业大学", "rankTag": "32强", "tier": "top32" }
+      ]
+    },
+    {
+      "division": "附加赛晋级（8 支）",
+      "teams": [
+        { "name": "北京体育大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "云南师范大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "厦门大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "重庆文理学院", "rankTag": "32强", "tier": "top32" },
+        { "name": "西南大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "浙江大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "石河子大学", "rankTag": "32强", "tier": "top32" },
+        { "name": "中国民航大学", "rankTag": "32强", "tier": "top32" }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "cubal-tyut",
+      "nameZh": "太原理工大学",
+      "nameEn": "Taiyuan University of Technology",
+      "shortCode": "TYUT",
+      "division": "西北赛区",
+      "city": "山西·太原",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#0ea5e9",
+      "rank28": "全国总冠军",
+      "rankOrder": 1,
+      "honors": ["第28届全国总冠军（71:65胜清华）", "队史第3座全国总冠军", "西北王"],
+      "aublTeamId": "461e5cf2-80f6-11f1-8232-db059f83807f",
+      "summary": "第28届CUBAL时隔14年重返巅峰，总决赛71:65力克清华大学，曹芷豪荣膺FMVP。",
+      "players": [
+        {
+          "name": "曹芷豪",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "dob": "2002-10-03",
+          "classYear": "已毕业(26榜眼)",
+          "roleTag": "第28届 FMVP / 队长",
+          "verifiedHighlight": "第28届总决赛 30分钟 19投7中（三分6中3、罚球8中6）砍23分3板2助1断；32强对北大砍24分10助；西北赛区MVP",
+          "stats": null
+        },
+        {
+          "name": "杨子豪",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "后场双核",
+          "verifiedHighlight": "32强战北大单场贡献19分7助攻，与曹芷豪组成冠军后场双子星",
+          "stats": null
+        },
+        {
+          "name": "段成果",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线主力",
+          "verifiedHighlight": "全国赛淘汰赛阶段对阵北京大学贡献14分6篮板",
+          "stats": null
+        },
+        {
+          "name": "杨虎龙",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线得分点",
+          "verifiedHighlight": "全国赛对阵北京大学单场砍下19分7篮板",
+          "stats": null
+        },
+        {
+          "name": "刘少伟",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "核心轮换",
+          "verifiedHighlight": "第28届总决赛攻防两端关键支撑，助力球队击败清华夺冠",
+          "stats": null
+        },
+        {
+          "name": "陈子文",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "组织串联",
+          "verifiedHighlight": "全国赛关键场次提供稳定组织与防守强度",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-thu",
+      "nameZh": "清华大学",
+      "nameEn": "Tsinghua University",
+      "shortCode": "THU",
+      "division": "东北赛区",
+      "city": "北京",
+      "primaryColor": "#6b21a8",
+      "secondaryColor": "#a855f7",
+      "rank28": "全国亚军",
+      "rankOrder": 2,
+      "honors": ["第28届全国亚军", "第27届全国季军", "5次CUBAL全国总冠军"],
+      "aublTeamId": "46389215-80f6-11f1-a5f6-db059f83807f",
+      "summary": "CUBAL传统霸主，曾达成三连冠；第28届全国总决赛65:71惜败太原理工，同时征战AUBL。",
+      "players": [
+        {
+          "name": "石奎",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "dob": "2003-03-16",
+          "classYear": "26届毕业",
+          "roleTag": "核心后卫",
+          "verifiedHighlight": "第28届总决赛对阵太原理工狂砍全场最高33分11篮板（末节拼至抽筋）",
+          "stats": null
+        },
+        {
+          "name": "俞皓天",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "主力得分手",
+          "verifiedHighlight": "第28届全国赛阶段球队稳定外线与锋线火力点",
+          "stats": null
+        },
+        {
+          "name": "隰泰诚",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线新星",
+          "verifiedHighlight": "第28届承担外线攻防转换与关键防守任务",
+          "stats": null
+        },
+        {
+          "name": "卢骏",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "后卫主力",
+          "verifiedHighlight": "第27届季军战逆转上海交大发挥关键作用",
+          "stats": null
+        },
+        {
+          "name": "温淞",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "内线轮换",
+          "verifiedHighlight": "近年清华内线护框与篮板主力成员",
+          "stats": null
+        },
+        {
+          "name": "逄砚钧",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "外线核心",
+          "verifiedHighlight": "近年清华核心控卫及外线攻坚点",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-hut",
+      "nameZh": "湖南工业大学",
+      "nameEn": "Hunan University of Technology",
+      "shortCode": "HUT",
+      "division": "西南赛区",
+      "city": "湖南·株洲",
+      "primaryColor": "#ea580c",
+      "secondaryColor": "#f59e0b",
+      "rank28": "全国季军",
+      "rankOrder": 3,
+      "honors": ["第28届全国季军（队史最佳）", "季军战100:91胜广州商学院"],
+      "aublTeamId": null,
+      "summary": "第28届CUBAL西南赛区最大黑马，队史首次晋级全国四强并夺得全国季军。",
+      "players": [
+        {
+          "name": "柳锐",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": 185,
+          "weightKg": null,
+          "dob": "2003-03-10",
+          "classYear": null,
+          "roleTag": "绝对核心",
+          "verifiedHighlight": "第28届季军争夺战狂砍32分，多场关键战作为单核带队轰下20+得分",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-gcc",
+      "nameZh": "广州商学院",
+      "nameEn": "Guangzhou College of Commerce",
+      "shortCode": "GCC",
+      "division": "东南赛区",
+      "city": "广东·广州",
+      "primaryColor": "#0d9488",
+      "secondaryColor": "#14b8a6",
+      "rank28": "全国殿军",
+      "rankOrder": 4,
+      "honors": ["第28届全国殿军", "建队两年即闯入全国四强奇迹"],
+      "aublTeamId": null,
+      "summary": "“虎鲨篮球队”建队仅两年便以黑马之姿闯入第28届CUBAL全国四强，成为民办高校代表。",
+      "players": [
+        {
+          "name": "周乾",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": 212,
+          "weightKg": null,
+          "dob": "2006",
+          "classYear": null,
+          "roleTag": "内线大闸",
+          "verifiedHighlight": "官方公开身高212cm，禁区护框、篮板保护与高低位轴心",
+          "stats": null
+        },
+        {
+          "name": "曹梓烽",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": 180,
+          "weightKg": null,
+          "dob": "2003-12",
+          "classYear": null,
+          "roleTag": "后场核心",
+          "verifiedHighlight": "多次荣膺官方“今日之星”，单场曾砍41分6板8助7断、28分5板9助",
+          "stats": null
+        },
+        {
+          "name": "李嘉明",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "主力后卫",
+          "verifiedHighlight": "与中锋周乾组成高低位连线，球队四强关键功臣",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-hqu",
+      "nameZh": "华侨大学",
+      "nameEn": "Huaqiao University",
+      "shortCode": "HQU",
+      "division": "东南赛区",
+      "city": "福建·泉州/厦门",
+      "primaryColor": "#dc2626",
+      "secondaryColor": "#f97316",
+      "rank28": "全国八强",
+      "rankOrder": 5,
+      "honors": ["第28届全国八强", "第27届全国亚军", "CUBAL历史九冠王"],
+      "aublTeamId": null,
+      "summary": "CUBAL历史最具底蕴的九冠王，第28届由叶润峰与韩宇豪率队打进全国八强。",
+      "players": [
+        {
+          "name": "叶润峰",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "dob": "2004-08-18",
+          "classYear": null,
+          "roleTag": "球队领袖",
+          "verifiedHighlight": "第28届揭幕战对厦大砍33分3板4助1断；分区赛及32强阶段场均约18.3分5.0板5.0助",
+          "stats": {
+            "games": null,
+            "ppg": 18.3,
+            "rpg": 5.0,
+            "apg": 5.0,
+            "spg": null,
+            "bpg": null,
+            "fgPct": null,
+            "threePct": null,
+            "ftPct": null,
+            "note": "公开战报披露的分区赛/32强阶段场均数据"
+          }
+        },
+        {
+          "name": "韩宇豪",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "内线支柱",
+          "verifiedHighlight": "32强战广西大学砍下10分14篮板（含多个前场篮板），篮板统治力突出",
+          "stats": null
+        },
+        {
+          "name": "方定翔",
+          "position": "SF",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋卫摇摆人",
+          "verifiedHighlight": "外线投射与突破能力均衡的东南赛区主力",
+          "stats": null
+        },
+        {
+          "name": "胡俊杰",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "内线主力",
+          "verifiedHighlight": "承担禁区进攻与篮板卡位重任",
+          "stats": null
+        },
+        {
+          "name": "曹国梁",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线悍将",
+          "verifiedHighlight": "攻防两端对抗积极的锋线轮换",
+          "stats": null
+        },
+        {
+          "name": "刘文星",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "外线火力点",
+          "verifiedHighlight": "第28届揭幕战对阵厦门大学贡献14分5板2助2断",
+          "stats": null
+        },
+        {
+          "name": "虎建国",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "主力轮换",
+          "verifiedHighlight": "华侨大学第28届阵容核心成员",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-pku",
+      "nameZh": "北京大学",
+      "nameEn": "Peking University",
+      "shortCode": "PKU",
+      "division": "东北赛区",
+      "city": "北京",
+      "primaryColor": "#991b1b",
+      "secondaryColor": "#dc2626",
+      "rank28": "全国八强",
+      "rankOrder": 6,
+      "honors": ["第28届全国八强", "第27届全国总冠军（78:48胜华侨）", "5次CUBAL全国总冠军"],
+      "aublTeamId": "462e8827-80f6-11f1-9bc3-db059f83807f",
+      "summary": "第27届全国总冠军，队史五冠豪强，同时是AUBL亚洲大学生篮球联赛核心参赛校。",
+      "players": [
+        {
+          "name": "管子煜",
+          "position": "SF",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "dob": "2005",
+          "classYear": "已升职业(CBA)",
+          "roleTag": "第27届 FMVP / 核心",
+          "verifiedHighlight": "第27届总决赛78:48大胜华侨狂砍30分7板3助3断2帽荣膺FMVP（星锐/全明星/总决赛/东北赛区MVP大四喜）",
+          "stats": null
+        },
+        {
+          "name": "李苑鑫",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "内线支柱",
+          "verifiedHighlight": "第27届总决赛贡献10分8~9篮板，稳守禁区",
+          "stats": null
+        },
+        {
+          "name": "昂萨尔·木合亚提",
+          "position": "PG",
+          "jerseyNumber": "6",
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "全能锋卫",
+          "verifiedHighlight": "第27届总决赛贡献10分8板3~4助4断2帽；同时代表北大征战AUBL",
+          "stats": null
+        },
+        {
+          "name": "林绍雄",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "冠军轮换",
+          "verifiedHighlight": "第27届总决赛贡献11分",
+          "stats": null
+        },
+        {
+          "name": "汪志鹏",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线核心",
+          "verifiedHighlight": "近年北大冠军主力，AUBL赛场曾轰下37分高光表现",
+          "stats": null
+        },
+        {
+          "name": "罗浩源",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "主力轮换",
+          "verifiedHighlight": "第27届全国总冠军阵容成员",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-hust",
+      "nameZh": "华中科技大学",
+      "nameEn": "Huazhong University of Science and Technology",
+      "shortCode": "HUST",
+      "division": "西南赛区",
+      "city": "湖北·武汉",
+      "primaryColor": "#0284c7",
+      "secondaryColor": "#38bdf8",
+      "rank28": "全国八强",
+      "rankOrder": 7,
+      "honors": ["第28届全国八强", "西南赛区传统强队"],
+      "aublTeamId": null,
+      "summary": "第28届从败者组一路突围杀回全国八强，以整体战术执行力与年轻冲击力著称。（待补充公开个人名单或支持用户导入）",
+      "players": []
+    },
+    {
+      "id": "cubal-nbu",
+      "nameZh": "宁波大学",
+      "nameEn": "Ningbo University",
+      "shortCode": "NBU",
+      "division": "东南赛区",
+      "city": "浙江·宁波",
+      "primaryColor": "#1e40af",
+      "secondaryColor": "#60a5fa",
+      "rank28": "全国八强",
+      "rankOrder": 8,
+      "honors": ["第28届全国八强", "东南赛区劲旅"],
+      "aublTeamId": null,
+      "summary": "东南赛区传统快准灵强队，第28届依托林炜杰、章海波、李一帆三人组打入全国八强。",
+      "players": [
+        {
+          "name": "林炜杰",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "三人组核心",
+          "verifiedHighlight": "第28届宁波大学八强核心进攻点之一",
+          "stats": null
+        },
+        {
+          "name": "章海波",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "三人组核心",
+          "verifiedHighlight": "第28届锋线主力得分与攻防支点",
+          "stats": null
+        },
+        {
+          "name": "李一帆",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "三人组核心",
+          "verifiedHighlight": "第28届外线多点开花重要发起点",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-sjtu",
+      "nameZh": "上海交通大学",
+      "nameEn": "Shanghai Jiao Tong University",
+      "shortCode": "SJTU",
+      "division": "东南赛区",
+      "city": "上海",
+      "primaryColor": "#b91c1c",
+      "secondaryColor": "#ef4444",
+      "rank28": "全国32强",
+      "rankOrder": 9,
+      "honors": ["第28届东南直通32强", "第27届全国四强", "AUBL核心参赛校"],
+      "aublTeamId": "45ec6300-80f6-11f1-a1b0-db059f83807f",
+      "summary": "东南赛区常年四强与全国八强常客，同时完整参加AUBL 2025/2026/2026–27赛季。",
+      "players": [
+        {
+          "name": "洪辛",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线核心",
+          "verifiedHighlight": "经验丰富的锋线箭头与外线终结点",
+          "stats": null
+        },
+        {
+          "name": "黄瀚韬",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "内线大闸",
+          "verifiedHighlight": "对抗与护框能力出色的内线主力",
+          "stats": null
+        },
+        {
+          "name": "杨昊岳",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "中锋支柱",
+          "verifiedHighlight": "上海交大高大内线轮换支柱",
+          "stats": null
+        },
+        {
+          "name": "吴海峰",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "后场轮换",
+          "verifiedHighlight": "球队后场主要轮换成员",
+          "stats": null
+        },
+        {
+          "name": "李星男",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线轮换",
+          "verifiedHighlight": "球队锋线主力轮换之一",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-zju",
+      "nameZh": "浙江大学",
+      "nameEn": "Zhejiang University",
+      "shortCode": "ZJU",
+      "division": "东南赛区",
+      "city": "浙江·杭州",
+      "primaryColor": "#1e3a8a",
+      "secondaryColor": "#2563eb",
+      "rank28": "全国32强",
+      "rankOrder": 10,
+      "honors": ["第28届附加赛晋级32强", "AUBL 2025参赛校"],
+      "aublTeamId": "4613dab7-80f6-11f1-adf9-db059f83807f",
+      "summary": "东南传统名校，通过第28届附加赛晋级全国32强；已联动AUBL官方档案。",
+      "players": []
+    },
+    {
+      "id": "cubal-gdut",
+      "nameZh": "广东工业大学",
+      "nameEn": "Guangdong University of Technology",
+      "shortCode": "GDUT",
+      "division": "东南赛区",
+      "city": "广东·广州",
+      "primaryColor": "#0f766e",
+      "secondaryColor": "#2dd4bf",
+      "rank28": "全国32强",
+      "rankOrder": 11,
+      "honors": ["第28届东南直通32强", "第25届全国总冠军（87:83胜清华）"],
+      "aublTeamId": null,
+      "summary": "“粤狮”劲旅，第25届夺得队史首冠，第28届以年轻新秀与外线群延续东南竞争力。",
+      "players": [
+        {
+          "name": "卢健豪",
+          "position": "SG",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "冠军射手",
+          "verifiedHighlight": "第25届总决赛贡献21分3篮板，外线关键射手",
+          "stats": null
+        },
+        {
+          "name": "卢焯诚",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "外线核心",
+          "verifiedHighlight": "第28届球队外线核心持球点",
+          "stats": null
+        },
+        {
+          "name": "张杰",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "锋线主力",
+          "verifiedHighlight": "第28届内线/锋线重要得分点与篮板手",
+          "stats": null
+        },
+        {
+          "name": "蔡贤杰",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "新生代持球点",
+          "verifiedHighlight": "第28届崭露头角的强力外线持球手",
+          "stats": null
+        },
+        {
+          "name": "陈焯耀",
+          "position": "SG",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "外线三分手",
+          "verifiedHighlight": "第28届外线三分火力点",
+          "stats": null
+        },
+        {
+          "name": "李文博",
+          "position": "F",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "roleTag": "主力轮换",
+          "verifiedHighlight": "广工大第28届阵容核心轮换成员",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-csu",
+      "nameZh": "中南大学",
+      "nameEn": "Central South University",
+      "shortCode": "CSU",
+      "division": "西南赛区",
+      "city": "湖南·长沙",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#3b82f6",
+      "rank28": "西南传统强队",
+      "rankOrder": 12,
+      "honors": ["多次西南赛区冠军", "全国四强常客"],
+      "aublTeamId": null,
+      "summary": "西南赛区长期霸主，培养出黎璋霖、吴超等众多CBA选秀球员。（公开战报数据较少，支持用户导入完整名单）",
+      "players": [
+        {
+          "name": "吴超",
+          "position": "C",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "classYear": "已毕业(24探花)",
+          "roleTag": "代表校友（2024探花）",
+          "verifiedHighlight": "2024年CBA选秀探花，大学阶段曾场均14.0分10.7板2.1助2.1帽",
+          "stats": {
+            "games": null,
+            "ppg": 14.0,
+            "rpg": 10.7,
+            "apg": 2.1,
+            "spg": null,
+            "bpg": 2.1,
+            "fgPct": null,
+            "threePct": null,
+            "ftPct": null,
+            "note": "历史公开报道数据（2024选秀前大学巅峰期）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cubal-cumt",
+      "nameZh": "中国矿业大学",
+      "nameEn": "China University of Mining and Technology",
+      "shortCode": "CUMT",
+      "division": "东南赛区",
+      "city": "江苏·徐州",
+      "primaryColor": "#334155",
+      "secondaryColor": "#64748b",
+      "rank28": "全国32强",
+      "rankOrder": 13,
+      "honors": ["第28届东南直通32强", "CUBAL全国八强常客"],
+      "aublTeamId": null,
+      "summary": "东南赛区老牌强队，第28届顺利直通全国32强。（可于数据中心导入最新完整技术统计）",
+      "players": []
+    },
+    {
+      "id": "cubal-bsu",
+      "nameZh": "北京体育大学",
+      "nameEn": "Beijing Sport University",
+      "shortCode": "BSU",
+      "division": "东北赛区",
+      "city": "北京",
+      "primaryColor": "#0369a1",
+      "secondaryColor": "#38bdf8",
+      "rank28": "全国32强",
+      "rankOrder": 14,
+      "honors": ["第28届附加赛晋级32强", "第27届东北赛区季军"],
+      "aublTeamId": null,
+      "summary": "体校系顶尖高校，培养出2024年CBA选秀状元谢智杰等知名球员。",
+      "players": [
+        {
+          "name": "谢智杰",
+          "position": "G",
+          "jerseyNumber": null,
+          "heightCm": null,
+          "weightKg": null,
+          "classYear": "已毕业(24状元)",
+          "roleTag": "代表校友（2024状元）",
+          "verifiedHighlight": "2024年CBA选秀状元，CUBAL季军战砍22分7板6助3断2帽全面数据",
+          "stats": null
+        }
+      ]
+    },
+    {
+      "id": "cubal-xmu",
+      "nameZh": "厦门大学",
+      "nameEn": "Xiamen University",
+      "shortCode": "XMU",
+      "division": "东南赛区",
+      "city": "福建·厦门",
+      "primaryColor": "#047857",
+      "secondaryColor": "#10b981",
+      "rank28": "全国32强",
+      "rankOrder": 15,
+      "honors": ["第28届附加赛晋级32强", "东南赛区传统强队"],
+      "aublTeamId": null,
+      "summary": "东南赛区老牌劲旅，与华侨大学构成“福建德比”，第28届从附加赛突围晋级32强。",
+      "players": []
+    }
+  ]
+}
