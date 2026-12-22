@@ -35,11 +35,5 @@ npm run preview
 npm run sync:aubl
 ```
 
-## Zeabur 部署指南
-1. 在 [Zeabur](https://zeabur.com/) 新建项目，选择 **Deploy from GitHub** 并选中 `Iconeusss/UBStats`。
-2. Zeabur 会自动识别为 **Vite** 静态站点项目：
-   - Build Command：`npm run build`
-   - Output Directory：`dist`
-3. 绑定默认域名即可访问并安装为 PWA。
 
 > 说明：纯静态托管环境下，AUBL 赛季列表、球队/球员档案、基础/完整/高阶数据与 CUBAL 数据均直接来自随仓库打包的 `public/data/*.json`，开箱即用；仅「在线逐场 Box Score」和「页面内实时刷新」需要服务端代理（本地 `npm run dev` / `npm run preview` 可用）。更新线上数据时，本地执行 `npm run sync:aubl` 后提交并推送即可触发 Zeabur 自动重部署。
