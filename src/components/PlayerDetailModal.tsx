@@ -581,7 +581,7 @@ export function PlayerDetailModal({
             <div className="space-y-2">
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                <span>逐场技术统计（在线实时获取）</span>
+                <span>逐场技术统计（Box Score）</span>
               </h3>
               {logsLoading ? (
                 <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 flex items-center justify-center gap-2 text-xs text-slate-400">
@@ -622,7 +622,7 @@ export function PlayerDetailModal({
                               {formatShortDate(log.fixtureDate)}
                             </td>
                             <td className="py-2 px-2 text-left text-slate-200 font-medium whitespace-nowrap">
-                              {log.opponentCode || log.opponentName}
+                              {log.opponentName || log.opponentCode}
                             </td>
                             <td className="py-2 px-2 whitespace-nowrap">
                               {log.result && (

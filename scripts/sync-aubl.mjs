@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const outPath = path.join(rootDir, 'public', 'data', 'aubl-data.json');
+const matchesOutPath = path.join(rootDir, 'public', 'data', 'aubl-matches.json');
 
 const API_BASE = 'https://api.aubl.com/api/v1';
 
@@ -376,6 +377,120 @@ async function main() {
   console.log(`\nSaved ${outPath} (${sizeKB} KB)`);
   console.log(`Total unique teams: ${output.teams.length}`);
   console.log(`Total unique player profiles: ${Object.keys(output.profiles).length}`);
+
+  // Collect all unique playerIds across all seasons to pre-sync per-game Box Scores
+  const uniquePlayerIds = new Set();
+  for (const sk of Object.keys(seasonsData)) {
+    for (const row of seasonsData[sk].playerStats) {
+      if (row.playerId) uniquePlayerIds.add(row.playerId);
+    }
+  }
+  const pidList = Array.from(uniquePlayerIds);
+  console.log(`\nSyncing match logs for ${pidList.length} players (concurrency 8)...`);
+
+  const matchesByPlayer = {};
+  let failedCount = 0;
+  let totalMatches = 0;
+  let cursor = 0;
+
+  const normalizeMatchRow = (item) => {
+    const oppId = item.opponent?.teamId || item.opponent?.id || null;
+    const mappedTeam = oppId ? teamsMap.get(oppId) : null;
+    const oppName =
+      mappedTeam?.nameZh ||
+      item.opponent?.nameFullLatin ||
+      item.opponent?.nameFullLocal ||
+      '对手';
+    const oppCode = mappedTeam?.shortCode || item.opponent?.codeLocal || '';
+    const dur = parseIsoDuration(item.minutes);
+    const fgm = Number(item.fieldGoalsMade ?? 0);
+    const fga = Number(item.fieldGoalsAttempted ?? 0);
+    const tpm = Number(item.pointsThreeMade ?? 0);
+    const tpa = Number(item.pointsThreeAttempted ?? 0);
+    const ftm = Number(item.freeThrowsMade ?? 0);
+    const fta = Number(item.freeThrowsAttempted ?? 0);
+
+    let result = '';
+    let scoreText = '—';
+    if (Array.isArray(item.results) && item.results.length === 2) {
+      const ownRow = item.results.find((r) => r.entityId && r.entityId !== oppId);
+      const oppRow = item.results.find((r) => r.entityId === oppId);
+      if (ownRow && oppRow && ownRow.score != null && oppRow.score != null) {
+        scoreText = `${ownRow.score}-${oppRow.score}`;
+        const os = Number(ownRow.score);
+        const xs = Number(oppRow.score);
+        if (Number.isFinite(os) && Number.isFinite(xs)) {
+          result = os > xs ? 'W' : os < xs ? 'L' : '';
+        }
+      }
+    }
+
+    return {
+      fixtureId: String(item.fixtureId || item.fixtureDate || Math.random()),
+      fixtureDate: item.fixtureDate || null,
+      opponentName: oppName,
+      opponentCode: oppCode,
+      result,
+      scoreText,
+      minutesText: dur.formatted,
+      points: Number(item.points ?? 0),
+      rebounds: Number(item.rebounds ?? 0),
+      assists: Number(item.assists ?? 0),
+      steals: Number(item.steals ?? 0),
+      blocks: Number(item.blocks ?? 0),
+      turnovers: Number(item.turnovers ?? 0),
+      fgText: `${fgm}/${fga}`,
+      threeText: `${tpm}/${tpa}`,
+      ftText: `${ftm}/${fta}`,
+      plusMinus: item.plusMinus != null ? Number(item.plusMinus) : null,
+      efficiency: item.efficiency != null ? Number(item.efficiency) : null,
+    };
+  };
+
+  async function worker() {
+    while (true) {
+      const idx = cursor++;
+      if (idx >= pidList.length) return;
+      const pid = pidList[idx];
+      let raw = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          raw = await fetchJson(`/players/${encodeURIComponent(pid)}/stats/?type=matches`);
+          break;
+        } catch {
+          if (attempt === 1) failedCount++;
+        }
+      }
+      if (!raw) continue;
+      const list = Array.isArray(raw) ? raw : raw?.data || [];
+      const logs = list
+        .map(normalizeMatchRow)
+        .sort((a, b) => {
+          const ta = a.fixtureDate ? new Date(a.fixtureDate).getTime() : 0;
+          const tb = b.fixtureDate ? new Date(b.fixtureDate).getTime() : 0;
+          return tb - ta;
+        });
+      if (logs.length > 0) {
+        matchesByPlayer[pid] = logs;
+        totalMatches += logs.length;
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: 8 }, () => worker()));
+
+  const matchesOutput = {
+    syncedAt: output.syncedAt,
+    totalPlayers: Object.keys(matchesByPlayer).length,
+    totalMatches,
+    matchesByPlayer,
+  };
+
+  fs.writeFileSync(matchesOutPath, JSON.stringify(matchesOutput), 'utf8');
+  const mSizeKB = (fs.statSync(matchesOutPath).size / 1024).toFixed(1);
+  console.log(
+    `Saved ${matchesOutPath} (${mSizeKB} KB) — ${matchesOutput.totalPlayers} players, ${totalMatches} matches, ${failedCount} failed`
+  );
 }
 
 main().catch((err) => {

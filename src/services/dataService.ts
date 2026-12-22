@@ -14,6 +14,22 @@ const STORAGE_CUBAL_IMPORT_KEY = 'cubal_aubl_custom_cubal_rows_v1';
 const STORAGE_AUBL_LIVE_CACHE_KEY = 'cubal_aubl_live_season_cache_v1';
 
 const matchLogCache = new Map<string, MatchBoxScore[]>();
+let staticMatchLogsPromise: Promise<Record<string, MatchBoxScore[]> | null> | null = null;
+
+async function loadStaticMatchLogs(): Promise<Record<string, MatchBoxScore[]> | null> {
+  if (!staticMatchLogsPromise) {
+    staticMatchLogsPromise = fetch(`${import.meta.env.BASE_URL}data/aubl-matches.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data === 'object' && data.matchesByPlayer) {
+          return data.matchesByPlayer as Record<string, MatchBoxScore[]>;
+        }
+        return null;
+      })
+      .catch(() => null);
+  }
+  return staticMatchLogsPromise;
+}
 
 export function parseIsoDuration(str?: string | null): {
   seconds: number;
@@ -796,6 +812,22 @@ export function getPlayerAllAublSeasons(
 
 export async function fetchPlayerMatchLogs(playerId: string): Promise<MatchBoxScore[]> {
   if (matchLogCache.has(playerId)) return matchLogCache.get(playerId)!;
+
+  // 1) Prefer bundled/cached static match log snapshot (works on GitHub Pages & offline PWA)
+  const staticMap = await loadStaticMatchLogs();
+  if (staticMap && staticMap[playerId]) {
+    matchLogCache.set(playerId, staticMap[playerId]);
+    return staticMap[playerId];
+  }
+
+  // 2) Only fall back to local Vite proxy when running on localhost
+  const isLocal =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (!isLocal) {
+    return [];
+  }
+
   const res = await fetch(`/api/aubl/players/${encodeURIComponent(playerId)}/stats/?type=matches`);
   if (!res.ok) {
     throw new Error(`HTTP ${res.status}`);

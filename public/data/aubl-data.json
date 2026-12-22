@@ -1,7 +1,7 @@
 {
   "source": "AUBL Official API (Sportradar)",
   "apiBase": "https://api.aubl.com/api/v1",
-  "syncedAt": "2026-12-22T06:48:58.107Z",
+  "syncedAt": "2026-12-22T08:34:54.700Z",
   "seasons": [
     {
       "key": "2026-27",
