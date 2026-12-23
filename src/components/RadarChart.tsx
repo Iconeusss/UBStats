@@ -33,7 +33,6 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
         role="img"
         aria-label="球员六维能力雷达图"
       >
-        {/* Concentric web polygons */}
         {levels.map((lvl) => {
           const pts = Array.from({ length: count }, (_, i) => {
             const p = pointAt(i, lvl);
@@ -43,14 +42,13 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
             <polygon
               key={lvl}
               points={pts}
-              fill={lvl === 1 ? 'rgba(30,41,59,0.35)' : 'none'}
-              stroke="rgba(148,163,184,0.18)"
+              fill={lvl === 1 ? 'var(--radar-bg)' : 'none'}
+              stroke="var(--radar-grid)"
               strokeWidth={1}
             />
           );
         })}
 
-        {/* Axis lines */}
         {baseAxes.map((axis, i) => {
           const p = pointAt(i, 1);
           return (
@@ -60,13 +58,12 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
               y1={cy}
               x2={p.x}
               y2={p.y}
-              stroke="rgba(148,163,184,0.18)"
+              stroke="var(--radar-grid)"
               strokeWidth={1}
             />
           );
         })}
 
-        {/* Data polygons */}
         {series.map((s) => {
           const pts = s.axes
             .map((a, i) => {
@@ -79,9 +76,9 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
               <polygon
                 points={pts}
                 fill={s.color}
-                fillOpacity={series.length > 1 ? 0.22 : 0.3}
+                fillOpacity={series.length > 1 ? 0.22 : 0.28}
                 stroke={s.color}
-                strokeWidth={2.2}
+                strokeWidth={2}
                 strokeLinejoin="round"
               />
               {s.axes.map((a, i) => {
@@ -93,7 +90,7 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
                     cy={p.y}
                     r={3.5}
                     fill={s.color}
-                    stroke="#0b1120"
+                    stroke="var(--bg-surface-strong)"
                     strokeWidth={1.5}
                   />
                 );
@@ -102,7 +99,6 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
           );
         })}
 
-        {/* Labels */}
         {baseAxes.map((axis, i) => {
           const lp = pointAt(i, 1.24);
           return (
@@ -112,7 +108,8 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
                 y={lp.y - (series.length === 1 ? 4 : 0)}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                className="fill-slate-200 text-[12px] font-semibold"
+                style={{ fill: 'var(--text-primary)' }}
+                className="text-[12px] font-semibold"
               >
                 {axis.label}
               </text>
@@ -122,7 +119,8 @@ export function RadarChart({ series, size = 280 }: RadarChartProps) {
                   y={lp.y + 12}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  className="fill-amber-400 text-[11px] font-bold tabular-nums"
+                  style={{ fill: 'var(--accent-primary-text)' }}
+                  className="text-[11px] font-bold tabular-nums"
                 >
                   {axis.rawLabel}
                 </text>

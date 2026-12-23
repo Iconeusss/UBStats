@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GitCompareArrows, X } from 'lucide-react';
+import { Close, Shuffle } from './Icons';
 import type { StatsViewMode, UnifiedPlayer } from '../types/basketball';
 import { computeRadarAxes, fmtPct, fmtStat } from '../services/dataService';
 import { PlayerAvatar } from './PlayerAvatar';
@@ -74,7 +74,7 @@ const COMPARE_METRICS_BY_MODE: Record<StatsViewMode, CompareMetric[]> = {
     { label: '场均失误 TPG (低优)', key: 'tpg', lowerIsBetter: true },
     { label: '场均犯规 FPG (低优)', key: 'fpg', lowerIsBetter: true },
     { label: '累计正负值 +/-', key: 'plusMinus', digits: 0 },
-    { label: '赛季总得分 PTS', key: 'points', digits: 0 },
+    { label: '累计得分 PTS', key: 'points', digits: 0 },
   ],
   advanced: [
     { label: '真实命中率 TS%', key: 'tsPct', isPct: true },
@@ -100,8 +100,10 @@ export function ComparePage({
   const [statsMode, setStatsMode] = useState<StatsViewMode>('basic');
 
   const playersWithStats = allComparablePlayers.filter((p) => p.stats);
-  const pA = allComparablePlayers.find((p) => p.id === selectedIds[0]) || playersWithStats[0];
-  const pB = allComparablePlayers.find((p) => p.id === selectedIds[1]) || playersWithStats[1];
+  const selectedB = playersWithStats.find((p) => p.id === selectedIds[1]);
+  const pA = playersWithStats.find((p) => p.id === selectedIds[0] && p !== selectedB)
+    ?? playersWithStats.find((p) => p !== selectedB);
+  const pB = selectedB ?? playersWithStats.find((p) => p !== pA);
 
   const radarSeries = [];
   if (pA) {
@@ -125,11 +127,11 @@ export function ComparePage({
     <div className="space-y-5">
       <div>
         <h1 className="text-lg font-black text-white flex items-center gap-2">
-          <GitCompareArrows className="w-5 h-5 text-amber-400" />
+          <Shuffle size={20} className="text-amber-400" />
           <span>球员横向对比</span>
         </h1>
         <p className="text-xs text-slate-400 mt-0.5">
-          支持任意两名球员（含跨球队、跨赛季）雷达图叠加与基础 / 完整 / 高阶数据双向对比
+          支持跨联赛对比。CUBAL 仅统计已收录的全国赛，比较场均时请留意出场数。
         </p>
       </div>
 
@@ -151,7 +153,7 @@ export function ComparePage({
                   className="text-slate-500 hover:text-slate-300 p-0.5 cursor-pointer"
                   title="重选"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <Close size={15} />
                 </button>
               )}
             </div>
@@ -162,7 +164,7 @@ export function ComparePage({
               className="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-amber-500 cursor-pointer"
             >
               {playersWithStats.map((opt) => (
-                <option key={opt.id} value={opt.id}>
+                <option key={opt.id} value={opt.id} disabled={opt.id === (idx === 0 ? pB : pA)?.id}>
                   [{opt.league.toUpperCase()}
                   {opt.seasonKey ? ` ${opt.seasonKey}` : ''}] {opt.teamNameZh} - {opt.nameZh} ({fmtStat(opt.stats?.ppg)}分)
                 </option>
@@ -184,7 +186,8 @@ export function ComparePage({
                 <div className="min-w-0 flex-1">
                   <div className="text-base font-black text-white truncate">{player.nameZh}</div>
                   <div className="text-xs text-slate-400 truncate">
-                    {player.teamNameZh} · {player.position || '—'}
+                    {player.league.toUpperCase()} · {player.teamNameZh} · {player.position || '—'}
+                    {player.stats?.games != null && ` · ${player.stats.games} 场`}
                     {player.jerseyNumber ? ` · #${player.jerseyNumber}` : ''}
                   </div>
                   <div className="text-[11px] text-slate-400 mt-1 flex flex-wrap items-center gap-1.5 tabular-nums">

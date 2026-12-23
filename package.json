@@ -11,9 +11,9 @@
     "generate:icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
-    "lucide-react": "^0.475.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "yoin-symbols": "file:vendor/yoin-symbols"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.9",

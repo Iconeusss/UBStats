@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { Refresh } from './components/Icons';
 import type {
   AublDataset,
   CubalDataset,
@@ -27,14 +27,28 @@ import { DataCenterPage } from './components/DataCenterPage';
 import { TeamDetailModal } from './components/TeamDetailModal';
 import { PlayerDetailModal } from './components/PlayerDetailModal';
 
+const STORAGE_THEME_KEY = 'ubstats_theme';
+
 export default function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // ignore
+    }
+    return 'dark';
+  });
+
   const [aublData, setAublData] = useState<AublDataset | null>(null);
   const [cubalData, setCubalData] = useState<CubalDataset | null>(null);
   const [customCubalRows, setCustomCubalRows] = useState<CubalImportRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [league, setLeague] = useState<LeagueId>('aubl');
+  const [league, setLeague] = useState<LeagueId>(() =>
+    new URLSearchParams(window.location.search).get('league') === 'cubal' ? 'cubal' : 'aubl'
+  );
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [aublSeasonKey, setAublSeasonKey] = useState<string>('2026-27');
   const [globalSearch, setGlobalSearch] = useState('');
@@ -45,6 +59,21 @@ export default function App() {
   const [selectedTeam, setSelectedTeam] = useState<UnifiedTeam | null>(null);
   const [selectedPlayer, setSelectedPlayer] = useState<UnifiedPlayer | null>(null);
   const [compareIds, setCompareIds] = useState<[string, string]>(['', '']);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light');
+    root.classList.add(theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f4f6fa');
+    }
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
@@ -84,13 +113,12 @@ export default function App() {
   const activeTeams = league === 'aubl' ? aublView.teams : cubalView.teams;
   const activePlayers = league === 'aubl' ? aublView.players : cubalView.players;
 
-  // All comparable players across both leagues (current AUBL season + CUBAL linked/imported)
   const allComparablePlayers = useMemo(() => {
-    const map = new Map<string, UnifiedPlayer>();
-    for (const p of aublView.players) map.set(p.id, p);
-    for (const p of cubalView.players) map.set(p.id, p);
-    return Array.from(map.values()).sort((a, b) => (b.stats?.ppg ?? -1) - (a.stats?.ppg ?? -1));
-  }, [aublView.players, cubalView.players]);
+    return [...aublView.players, ...cubalView.players]
+      .filter((p) => p.stats)
+      .sort((a, b) => Number(b.league === league) - Number(a.league === league)
+        || (b.stats?.ppg ?? -1) - (a.stats?.ppg ?? -1));
+  }, [league, aublView.players, cubalView.players]);
 
   const activeCompareList = compareIds.filter(Boolean);
 
@@ -123,21 +151,21 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 text-slate-300 bg-[#0b1120]">
-        <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
-        <div className="text-sm font-medium">正在加载 CUBAL & AUBL 数据中心...</div>
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 text-slate-300">
+        <Refresh size={30} className="animate-spin text-amber-400" />
+        <div className="text-sm font-medium">正在加载 UBStats 数据中心...</div>
       </div>
     );
   }
 
   if (loadError || !aublData || !cubalData) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 p-6 text-center bg-[#0b1120] text-slate-200">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 p-6 text-center text-slate-200">
         <div className="text-lg font-bold text-rose-400">加载失败</div>
         <div className="text-sm text-slate-400">{loadError || '无法读取本地数据文件'}</div>
         <button
           onClick={() => window.location.reload()}
-          className="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer"
+          className="px-4 py-2 rounded-full bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer"
         >
           重试
         </button>
@@ -151,6 +179,7 @@ export default function App() {
     <Layout
       league={league}
       onLeagueChange={(next) => {
+        if (next !== league) setGlobalSearch('');
         setLeague(next);
         setSelectedTeam(null);
       }}
@@ -161,9 +190,14 @@ export default function App() {
       onAublSeasonChange={setAublSeasonKey}
       cubalSeasonLabel={cubalData.season}
       globalSearch={globalSearch}
-      onGlobalSearchChange={setGlobalSearch}
+      onGlobalSearchChange={(query) => {
+        setGlobalSearch(query);
+        if (query.trim() && activeTab === 'overview') setActiveTab('players');
+      }}
       compareCount={activeCompareList.length}
       isOnline={isOnline}
+      theme={theme}
+      onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
     >
       {activeTab === 'overview' && (
         <OverviewPage
@@ -183,6 +217,7 @@ export default function App() {
 
       {activeTab === 'teams' && (
         <TeamsPage
+          key={league === 'aubl' ? aublSeasonKey : league}
           league={league}
           teams={activeTeams}
           globalSearch={globalSearch}
@@ -192,6 +227,7 @@ export default function App() {
 
       {activeTab === 'players' && (
         <PlayersPage
+          key={league === 'aubl' ? aublSeasonKey : league}
           league={league}
           teams={activeTeams}
           players={activePlayers}
@@ -237,8 +273,9 @@ export default function App() {
 
       {selectedPlayer && (
         <PlayerDetailModal
+          key={selectedPlayer.id}
           player={selectedPlayer}
-          allPlayersPool={activePlayers.length > 0 ? activePlayers : allComparablePlayers}
+          allPlayersPool={selectedPlayer.league === 'cubal' ? cubalView.players : aublView.players}
           aublData={aublData}
           inCompare={activeCompareList.includes(selectedPlayer.id)}
           onToggleCompare={handleToggleCompare}

@@ -80,12 +80,13 @@ export function StatTooltip({ statKey, entry, children, className = '' }: StatTo
         createPortal(
           <div
             role="tooltip"
-            className="fixed z-[100] pointer-events-none rounded-xl bg-slate-950/96 border border-slate-700/90 shadow-2xl shadow-black/70 backdrop-blur-md p-3 text-left text-[11px] leading-relaxed text-slate-200"
+            className="fixed z-[100] pointer-events-none rounded-2xl border border-slate-700/90 shadow-2xl shadow-black/70 backdrop-blur-md p-3.5 text-left text-[11px] leading-relaxed text-slate-200"
             style={{
               left: coords.left,
               top: coords.top,
               width: Math.min(TOOLTIP_WIDTH, window.innerWidth - MARGIN * 2),
               transform: coords.placement === 'top' ? 'translateY(-100%)' : 'translateY(0)',
+              backgroundColor: 'var(--bg-tooltip)',
             }}
           >
             {/* Arrow */}

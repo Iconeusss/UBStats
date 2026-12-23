@@ -1,0 +1,706 @@
+{
+  "brackets32": [
+    {
+      "division": "东北赛区（直通 6 支）",
+      "teams": [
+        {
+          "name": "清华大学",
+          "rankTag": "全国亚军",
+          "tier": "finalist"
+        },
+        {
+          "name": "北京大学",
+          "rankTag": "全国八强",
+          "tier": "top8"
+        },
+        {
+          "name": "东北师范大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "北京化工大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "吉林大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "北京师范大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        }
+      ]
+    },
+    {
+      "division": "东南赛区（直通 6 支）",
+      "teams": [
+        {
+          "name": "上海交通大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "中国矿业大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "宁波大学",
+          "rankTag": "全国八强",
+          "tier": "top8"
+        },
+        {
+          "name": "华侨大学",
+          "rankTag": "全国八强",
+          "tier": "top8"
+        },
+        {
+          "name": "广州商学院",
+          "rankTag": "全国殿军",
+          "tier": "top4"
+        },
+        {
+          "name": "广东工业大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        }
+      ]
+    },
+    {
+      "division": "西北赛区（直通 6 支）",
+      "teams": [
+        {
+          "name": "太原理工大学",
+          "rankTag": "全国总冠军",
+          "tier": "champion"
+        },
+        {
+          "name": "山西大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "西安交通大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "西北工业大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "山西财经大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "中北大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        }
+      ]
+    },
+    {
+      "division": "西南赛区（直通 6 支）",
+      "teams": [
+        {
+          "name": "湖南师范大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "华中科技大学",
+          "rankTag": "全国八强",
+          "tier": "top8"
+        },
+        {
+          "name": "湖南工业大学",
+          "rankTag": "全国季军",
+          "tier": "top4"
+        },
+        {
+          "name": "武汉理工大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "广西大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "湖北工业大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        }
+      ]
+    },
+    {
+      "division": "附加赛晋级（8 支）",
+      "teams": [
+        {
+          "name": "北京体育大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "云南师范大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "厦门大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "重庆文理学院",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "西南大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "浙江大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "石河子大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        },
+        {
+          "name": "中国民航大学",
+          "rankTag": "32强",
+          "tier": "top32"
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "cubal-tyut",
+      "nameZh": "太原理工大学",
+      "nameEn": "Taiyuan University of Technology",
+      "shortCode": "TYUT",
+      "division": "西北赛区",
+      "city": "山西·太原",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#0ea5e9",
+      "rank28": "全国总冠军",
+      "rankOrder": 1,
+      "honors": [
+        "第28届全国总冠军（71:65胜清华）",
+        "队史第3座全国总冠军",
+        "西北王"
+      ],
+      "aublTeamId": "461e5cf2-80f6-11f1-8232-db059f83807f",
+      "summary": "第28届CUBAL时隔14年重返巅峰，总决赛71:65力克清华大学，曹芷豪荣膺FMVP。",
+      "players": {
+        "曹芷豪": {
+          "position": "G",
+          "dob": "2002-10-03",
+          "classYear": "已毕业(26榜眼)",
+          "roleTag": "第28届 FMVP / 队长",
+          "heightCm": 191,
+          "weightKg": 84
+        },
+        "杨子豪": {
+          "position": "G",
+          "roleTag": "后场双核"
+        },
+        "段成果": {
+          "position": "F",
+          "roleTag": "锋线主力"
+        },
+        "杨虎龙": {
+          "position": "F",
+          "roleTag": "锋线得分点"
+        },
+        "刘少伟": {
+          "position": "F",
+          "roleTag": "核心轮换"
+        },
+        "陈子文": {
+          "position": "G",
+          "roleTag": "组织串联"
+        }
+      }
+    },
+    {
+      "id": "cubal-thu",
+      "nameZh": "清华大学",
+      "nameEn": "Tsinghua University",
+      "shortCode": "THU",
+      "division": "东北赛区",
+      "city": "北京",
+      "primaryColor": "#6b21a8",
+      "secondaryColor": "#a855f7",
+      "rank28": "全国亚军",
+      "rankOrder": 2,
+      "honors": [
+        "第28届全国亚军",
+        "第27届全国季军",
+        "5次CUBAL全国总冠军"
+      ],
+      "aublTeamId": "46389215-80f6-11f1-a5f6-db059f83807f",
+      "summary": "CUBAL传统霸主，曾达成三连冠；第28届全国总决赛65:71惜败太原理工，同时征战AUBL。",
+      "players": {
+        "石奎": {
+          "position": "G",
+          "dob": "2003-03-16",
+          "classYear": "26届毕业",
+          "roleTag": "核心后卫"
+        },
+        "俞皓天": {
+          "position": "F",
+          "roleTag": "主力得分手"
+        },
+        "隰泰诚": {
+          "position": "F",
+          "roleTag": "锋线新星"
+        },
+        "卢骏": {
+          "position": "G",
+          "roleTag": "后卫主力"
+        },
+        "温淞": {
+          "position": "C",
+          "roleTag": "内线轮换"
+        },
+        "逄砚钧": {
+          "position": "G",
+          "roleTag": "外线核心"
+        },
+        "许熙桐": {
+          "heightCm": 202,
+          "weightKg": 110,
+          "dob": "2002-06-22"
+        }
+      }
+    },
+    {
+      "id": "cubal-hut",
+      "nameZh": "湖南工业大学",
+      "nameEn": "Hunan University of Technology",
+      "shortCode": "HUT",
+      "division": "西南赛区",
+      "city": "湖南·株洲",
+      "primaryColor": "#ea580c",
+      "secondaryColor": "#f59e0b",
+      "rank28": "全国季军",
+      "rankOrder": 3,
+      "honors": [
+        "第28届全国季军（队史最佳）",
+        "季军战100:91胜广州商学院"
+      ],
+      "aublTeamId": null,
+      "summary": "第28届CUBAL西南赛区最大黑马，队史首次晋级全国四强并夺得全国季军。",
+      "players": {
+        "柳锐": {
+          "position": "G",
+          "heightCm": 185,
+          "dob": "2003-03-10",
+          "roleTag": "绝对核心"
+        }
+      }
+    },
+    {
+      "id": "cubal-gcc",
+      "nameZh": "广州商学院",
+      "nameEn": "Guangzhou College of Commerce",
+      "shortCode": "GCC",
+      "division": "东南赛区",
+      "city": "广东·广州",
+      "primaryColor": "#0d9488",
+      "secondaryColor": "#14b8a6",
+      "rank28": "全国殿军",
+      "rankOrder": 4,
+      "honors": [
+        "第28届全国殿军",
+        "建队两年即闯入全国四强奇迹"
+      ],
+      "aublTeamId": null,
+      "summary": "“虎鲨篮球队”建队仅两年便以黑马之姿闯入第28届CUBAL全国四强，成为民办高校代表。",
+      "players": {
+        "周乾": {
+          "position": "C",
+          "heightCm": 212,
+          "dob": "2006",
+          "roleTag": "内线大闸"
+        },
+        "曹梓烽": {
+          "position": "G",
+          "heightCm": 180,
+          "dob": "2003-12",
+          "roleTag": "后场核心"
+        },
+        "李嘉明": {
+          "position": "G",
+          "roleTag": "主力后卫"
+        }
+      }
+    },
+    {
+      "id": "cubal-hqu",
+      "nameZh": "华侨大学",
+      "nameEn": "Huaqiao University",
+      "shortCode": "HQU",
+      "division": "东南赛区",
+      "city": "福建·泉州/厦门",
+      "primaryColor": "#dc2626",
+      "secondaryColor": "#f97316",
+      "rank28": "全国八强",
+      "rankOrder": 5,
+      "honors": [
+        "第28届全国八强",
+        "第27届全国亚军",
+        "CUBAL历史九冠王"
+      ],
+      "aublTeamId": null,
+      "summary": "CUBAL历史最具底蕴的九冠王，第28届由叶润峰与韩宇豪率队打进全国八强。",
+      "players": {
+        "叶润峰": {
+          "position": "G",
+          "dob": "2004-08-18",
+          "roleTag": "球队领袖"
+        },
+        "韩宇豪": {
+          "position": "C",
+          "roleTag": "内线支柱"
+        },
+        "方定翔": {
+          "position": "SF",
+          "roleTag": "锋卫摇摆人"
+        },
+        "胡俊杰": {
+          "position": "C",
+          "roleTag": "内线主力"
+        },
+        "曹国梁": {
+          "position": "F",
+          "roleTag": "锋线悍将"
+        },
+        "刘文星": {
+          "position": "G",
+          "roleTag": "外线火力点"
+        },
+        "虎建国": {
+          "position": "F",
+          "roleTag": "主力轮换"
+        }
+      }
+    },
+    {
+      "id": "cubal-pku",
+      "nameZh": "北京大学",
+      "nameEn": "Peking University",
+      "shortCode": "PKU",
+      "division": "东北赛区",
+      "city": "北京",
+      "primaryColor": "#991b1b",
+      "secondaryColor": "#dc2626",
+      "rank28": "全国八强",
+      "rankOrder": 6,
+      "honors": [
+        "第28届全国八强",
+        "第27届全国总冠军（78:48胜华侨）",
+        "5次CUBAL全国总冠军"
+      ],
+      "aublTeamId": "462e8827-80f6-11f1-9bc3-db059f83807f",
+      "summary": "第27届全国总冠军，队史五冠豪强，同时是AUBL亚洲大学生篮球联赛核心参赛校。",
+      "players": {
+        "管子煜": {
+          "position": "SF",
+          "dob": "2005",
+          "classYear": "已升职业(CBA)",
+          "roleTag": "第27届 FMVP / 核心"
+        },
+        "李苑鑫": {
+          "position": "C",
+          "roleTag": "内线支柱"
+        },
+        "昂萨尔·木合亚提": {
+          "position": "PG",
+          "jerseyNumber": "6",
+          "roleTag": "全能锋卫"
+        },
+        "林绍雄": {
+          "position": "G",
+          "roleTag": "冠军轮换"
+        },
+        "汪志鹏": {
+          "position": "F",
+          "roleTag": "2023 级本科 · 北大新闻与传播学院"
+        },
+        "罗浩源": {
+          "position": "F",
+          "roleTag": "主力轮换"
+        }
+      }
+    },
+    {
+      "id": "cubal-hust",
+      "nameZh": "华中科技大学",
+      "nameEn": "Huazhong University of Science and Technology",
+      "shortCode": "HUST",
+      "division": "西南赛区",
+      "city": "湖北·武汉",
+      "primaryColor": "#0284c7",
+      "secondaryColor": "#38bdf8",
+      "rank28": "全国八强",
+      "rankOrder": 7,
+      "honors": [
+        "第28届全国八强",
+        "西南赛区传统强队"
+      ],
+      "aublTeamId": null,
+      "summary": "第28届从败者组一路突围杀回全国八强，以整体战术执行力与年轻冲击力著称。",
+      "players": {}
+    },
+    {
+      "id": "cubal-nbu",
+      "nameZh": "宁波大学",
+      "nameEn": "Ningbo University",
+      "shortCode": "NBU",
+      "division": "东南赛区",
+      "city": "浙江·宁波",
+      "primaryColor": "#1e40af",
+      "secondaryColor": "#60a5fa",
+      "rank28": "全国八强",
+      "rankOrder": 8,
+      "honors": [
+        "第28届全国八强",
+        "东南赛区劲旅"
+      ],
+      "aublTeamId": null,
+      "summary": "东南赛区传统快准灵强队，第28届依托林炜杰、章海波、李一帆三人组打入全国八强。",
+      "players": {
+        "林炜杰": {
+          "position": "G",
+          "roleTag": "三人组核心"
+        },
+        "章海波": {
+          "position": "F",
+          "roleTag": "三人组核心"
+        },
+        "李一帆": {
+          "position": "G",
+          "roleTag": "三人组核心"
+        },
+        "赵哲轩": {
+          "classYear": "大一"
+        }
+      }
+    },
+    {
+      "id": "cubal-sjtu",
+      "nameZh": "上海交通大学",
+      "nameEn": "Shanghai Jiao Tong University",
+      "shortCode": "SJTU",
+      "division": "东南赛区",
+      "city": "上海",
+      "primaryColor": "#b91c1c",
+      "secondaryColor": "#ef4444",
+      "rank28": "全国32强",
+      "rankOrder": 9,
+      "honors": [
+        "第28届东南直通32强",
+        "第27届全国四强",
+        "AUBL核心参赛校"
+      ],
+      "aublTeamId": "45ec6300-80f6-11f1-a1b0-db059f83807f",
+      "summary": "东南赛区常年四强与全国八强常客，同时完整参加AUBL 2025/2026/2026–27赛季。",
+      "players": {
+        "洪辛": {
+          "position": "F",
+          "roleTag": "锋线核心"
+        },
+        "黄瀚韬": {
+          "position": "C",
+          "roleTag": "内线大闸"
+        },
+        "杨昊岳": {
+          "position": "C",
+          "roleTag": "中锋支柱"
+        },
+        "吴海峰": {
+          "position": "G",
+          "roleTag": "后场轮换"
+        },
+        "李星男": {
+          "position": "F",
+          "roleTag": "锋线轮换"
+        }
+      }
+    },
+    {
+      "id": "cubal-zju",
+      "nameZh": "浙江大学",
+      "nameEn": "Zhejiang University",
+      "shortCode": "ZJU",
+      "division": "东南赛区",
+      "city": "浙江·杭州",
+      "primaryColor": "#1e3a8a",
+      "secondaryColor": "#2563eb",
+      "rank28": "全国32强",
+      "rankOrder": 10,
+      "honors": [
+        "第28届附加赛晋级32强",
+        "AUBL 2025参赛校"
+      ],
+      "aublTeamId": "4613dab7-80f6-11f1-adf9-db059f83807f",
+      "summary": "东南传统名校，通过第28届附加赛晋级全国32强。",
+      "players": {}
+    },
+    {
+      "id": "cubal-gdut",
+      "nameZh": "广东工业大学",
+      "nameEn": "Guangdong University of Technology",
+      "shortCode": "GDUT",
+      "division": "东南赛区",
+      "city": "广东·广州",
+      "primaryColor": "#0f766e",
+      "secondaryColor": "#2dd4bf",
+      "rank28": "全国32强",
+      "rankOrder": 11,
+      "honors": [
+        "第28届东南直通32强",
+        "第25届全国总冠军（87:83胜清华）"
+      ],
+      "aublTeamId": null,
+      "summary": "“粤狮”劲旅，第25届夺得队史首冠，第28届以年轻新秀与外线群延续东南竞争力。",
+      "players": {
+        "卢健豪": {
+          "position": "SG",
+          "roleTag": "冠军射手"
+        },
+        "卢焯诚": {
+          "position": "G",
+          "roleTag": "外线核心"
+        },
+        "张杰": {
+          "position": "F",
+          "roleTag": "锋线主力"
+        },
+        "蔡贤杰": {
+          "position": "G",
+          "roleTag": "新生代持球点"
+        },
+        "陈焯耀": {
+          "position": "SG",
+          "roleTag": "外线三分手"
+        },
+        "李文博": {
+          "position": "F",
+          "roleTag": "主力轮换"
+        }
+      }
+    },
+    {
+      "id": "cubal-csu",
+      "nameZh": "中南大学",
+      "nameEn": "Central South University",
+      "shortCode": "CSU",
+      "division": "西南赛区",
+      "city": "湖南·长沙",
+      "primaryColor": "#1d4ed8",
+      "secondaryColor": "#3b82f6",
+      "rank28": "西南传统强队",
+      "rankOrder": 12,
+      "honors": [
+        "多次西南赛区冠军",
+        "全国四强常客"
+      ],
+      "aublTeamId": null,
+      "summary": "西南赛区长期霸主，培养出黎璋霖、吴超等众多CBA选秀球员。",
+      "players": {
+        "吴超": {
+          "position": "C",
+          "classYear": "已毕业(24探花)",
+          "roleTag": "代表校友（2024探花）"
+        }
+      }
+    },
+    {
+      "id": "cubal-cumt",
+      "nameZh": "中国矿业大学",
+      "nameEn": "China University of Mining and Technology",
+      "shortCode": "CUMT",
+      "division": "东南赛区",
+      "city": "江苏·徐州",
+      "primaryColor": "#334155",
+      "secondaryColor": "#64748b",
+      "rank28": "全国32强",
+      "rankOrder": 13,
+      "honors": [
+        "第28届东南直通32强",
+        "CUBAL全国八强常客"
+      ],
+      "aublTeamId": null,
+      "summary": "东南赛区老牌强队，第28届顺利直通全国32强。",
+      "players": {}
+    },
+    {
+      "id": "cubal-bsu",
+      "nameZh": "北京体育大学",
+      "nameEn": "Beijing Sport University",
+      "shortCode": "BSU",
+      "division": "东北赛区",
+      "city": "北京",
+      "primaryColor": "#0369a1",
+      "secondaryColor": "#38bdf8",
+      "rank28": "全国32强",
+      "rankOrder": 14,
+      "honors": [
+        "第28届附加赛晋级32强",
+        "第27届东北赛区季军"
+      ],
+      "aublTeamId": null,
+      "summary": "体校系顶尖高校，培养出2024年CBA选秀状元谢智杰等知名球员。",
+      "players": {
+        "谢智杰": {
+          "position": "G",
+          "classYear": "已毕业(24状元)",
+          "roleTag": "代表校友（2024状元）"
+        }
+      }
+    },
+    {
+      "id": "cubal-xmu",
+      "nameZh": "厦门大学",
+      "nameEn": "Xiamen University",
+      "shortCode": "XMU",
+      "division": "东南赛区",
+      "city": "福建·厦门",
+      "primaryColor": "#047857",
+      "secondaryColor": "#10b981",
+      "rank28": "全国32强",
+      "rankOrder": 15,
+      "honors": [
+        "第28届附加赛晋级32强",
+        "东南赛区传统强队"
+      ],
+      "aublTeamId": null,
+      "summary": "东南赛区老牌劲旅，与华侨大学构成“福建德比”，第28届从附加赛突围晋级32强。",
+      "players": {}
+    },
+    {
+      "nameZh": "湖南师范大学",
+      "players": {
+        "邓彰浩": {
+          "classYear": "大一"
+        }
+      }
+    }
+  ]
+}

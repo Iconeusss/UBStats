@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowDown,
-  ArrowUp,
-  GitCompareArrows,
-  LayoutGrid,
-  List,
-  Users,
-} from 'lucide-react';
+  ChevronDown,
+  ChevronUp,
+  Person,
+  Shuffle,
+  ViewCards,
+  ViewList,
+} from './Icons';
 import type { LeagueId, StatsViewMode, UnifiedPlayer, UnifiedTeam } from '../types/basketball';
 import { fmtPct, fmtStat } from '../services/dataService';
 import { PlayerAvatar } from './PlayerAvatar';
@@ -119,25 +119,25 @@ function getColumns(mode: StatsViewMode): ColDef[] {
       {
         label: '投篮进/出',
         sortKey: 'fgPct',
-        title: '赛季投篮命中/出手总数',
+        title: '累计投篮命中/出手总数',
         render: (p) => <span className="text-slate-300">{fmtMadeAtt(p.stats?.fgm, p.stats?.fga)}</span>,
       },
       {
         label: '三分进/出',
         sortKey: 'threePct',
-        title: '赛季三分命中/出手总数',
+        title: '累计三分命中/出手总数',
         render: (p) => <span className="text-slate-300">{fmtMadeAtt(p.stats?.threePm, p.stats?.threePa)}</span>,
       },
       {
         label: '罚球进/出',
         sortKey: 'ftPct',
-        title: '赛季罚球命中/出手总数',
+        title: '累计罚球命中/出手总数',
         render: (p) => <span className="text-slate-300">{fmtMadeAtt(p.stats?.ftm, p.stats?.fta)}</span>,
       },
       {
         key: 'plusMinus',
         label: '+/-',
-        title: '赛季累计正负值',
+        title: '累计正负值',
         render: (p) => {
           const v = p.stats?.plusMinus ?? null;
           return (
@@ -151,7 +151,7 @@ function getColumns(mode: StatsViewMode): ColDef[] {
           );
         },
       },
-      { key: 'points', label: '总得分', title: '赛季累计总得分', render: (p) => <span className="text-amber-300 font-bold">{p.stats?.points ?? '—'}</span> },
+      { key: 'points', label: '总得分', title: '累计得分', render: (p) => <span className="text-amber-300 font-bold">{p.stats?.points ?? '—'}</span> },
     ];
   }
 
@@ -250,6 +250,7 @@ export function PlayersPage({
   const [posFilter, setPosFilter] = useState<string>('ALL');
   const [gradeFilter, setGradeFilter] = useState<string>('ALL');
   const [onlyWithStats, setOnlyWithStats] = useState(false);
+  const [limit, setLimit] = useState(100);
   const [statsMode, setStatsMode] = useState<StatsViewMode>('basic');
   const [sortKey, setSortKey] = useState<SortKey>('ppg');
   const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
@@ -331,6 +332,9 @@ export function PlayersPage({
     return list;
   }, [players, teamFilter, posFilter, gradeFilter, onlyWithStats, globalSearch, sortKey, sortDir]);
 
+  // Search and sort the full roster before limiting the number of mounted rows.
+  const visible = league === 'cubal' ? filtered.slice(0, limit) : filtered;
+
   return (
     <div className="space-y-4">
       {/* Header & Controls */}
@@ -338,11 +342,13 @@ export function PlayersPage({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h1 className="text-lg font-black text-white flex items-center gap-2">
-              <Users className="w-5 h-5 text-amber-400" />
+              <Person size={20} className="text-amber-400" />
               <span>{league === 'aubl' ? 'AUBL 球员数据库' : 'CUBAL 球员数据库'}</span>
             </h1>
             <p className="text-xs text-slate-400 mt-0.5">
-              当前筛选共 <span className="text-white font-bold">{filtered.length}</span> 名球员 · 可切换基础 / 完整 / 高阶数据模式，点击列头排序
+              当前筛选共 <span className="text-white font-bold">{filtered.length}</span> 名球员 · {league === 'cubal'
+                ? '场均只计已收录的全国赛出场，点击球员查看逐场数据'
+                : '可切换基础 / 完整 / 高阶数据模式，点击列头排序'}
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -371,7 +377,7 @@ export function PlayersPage({
                 }`}
                 title="表格视图"
               >
-                <List className="w-4 h-4" />
+                <ViewList size={17} />
               </button>
               <button
                 onClick={() => setViewMode('grid')}
@@ -380,7 +386,7 @@ export function PlayersPage({
                 }`}
                 title="卡片视图"
               >
-                <LayoutGrid className="w-4 h-4" />
+                <ViewCards size={17} />
               </button>
             </div>
           </div>
@@ -397,6 +403,7 @@ export function PlayersPage({
               <option key={t.id} value={t.id}>
                 {t.flag ? `${t.flag} ` : ''}
                 {t.nameZh}
+                {t.league === 'cubal' && t.stats && ` · ${t.stats.games} 场`}
               </option>
             ))}
           </select>
@@ -480,9 +487,9 @@ export function PlayersPage({
                           <span>{opt.label}</span>
                           {active &&
                             (sortDir === 'desc' ? (
-                              <ArrowDown className="w-3 h-3" />
+                              <ChevronDown size={14} />
                             ) : (
-                              <ArrowUp className="w-3 h-3" />
+                              <ChevronUp size={14} />
                             ))}
                         </span>
                       </th>
@@ -507,9 +514,9 @@ export function PlayersPage({
                               <span>{col.label}</span>
                               {active &&
                                 (sortDir === 'desc' ? (
-                                  <ArrowDown className="w-3 h-3" />
+                                  <ChevronDown size={14} />
                                 ) : (
-                                  <ArrowUp className="w-3 h-3" />
+                                  <ChevronUp size={14} />
                                 ))}
                             </span>
                           </StatTooltip>
@@ -518,9 +525,9 @@ export function PlayersPage({
                             <span>{col.label}</span>
                             {active &&
                               (sortDir === 'desc' ? (
-                                <ArrowDown className="w-3 h-3" />
+                                <ChevronDown size={14} />
                               ) : (
-                                <ArrowUp className="w-3 h-3" />
+                                <ChevronUp size={14} />
                               ))}
                           </span>
                         )}
@@ -531,7 +538,7 @@ export function PlayersPage({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60">
-                {filtered.map((p) => {
+                {visible.map((p) => {
                   const inCompare = compareIds.includes(p.id);
                   return (
                     <tr
@@ -588,15 +595,16 @@ export function PlayersPage({
                       ))}
                       <td className="py-2.5 px-3 text-center" onClick={(e) => e.stopPropagation()}>
                         <button
+                          disabled={!p.stats}
                           onClick={() => onToggleCompare(p)}
-                          className={`p-1.5 rounded-lg border transition cursor-pointer ${
+                          className={`p-1.5 rounded-lg border transition cursor-pointer disabled:opacity-30 disabled:cursor-default ${
                             inCompare
                               ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                               : 'bg-slate-900/70 text-slate-400 border-slate-700 hover:text-white'
                           }`}
-                          title={inCompare ? '移出对比' : '加入球员对比'}
+                          title={!p.stats ? '暂无可比数据' : inCompare ? '移出对比' : '加入球员对比'}
                         >
-                          <GitCompareArrows className="w-3.5 h-3.5" />
+                          <Shuffle size={15} />
                         </button>
                       </td>
                     </tr>
@@ -614,7 +622,7 @@ export function PlayersPage({
       ) : (
         /* Grid View */
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-          {filtered.map((p) => {
+          {visible.map((p) => {
             const inCompare = compareIds.includes(p.id);
             return (
               <div
@@ -642,6 +650,7 @@ export function PlayersPage({
                         </div>
                         <div className="text-[11px] text-slate-400 truncate">
                           {p.teamNameZh}
+                          {p.league === 'cubal' && p.stats?.games != null && ` · ${p.stats.games} 场`}
                         </div>
                         <div className="text-[10px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-1">
                           <span>
@@ -667,14 +676,15 @@ export function PlayersPage({
                         e.stopPropagation();
                         onToggleCompare(p);
                       }}
-                      className={`p-1.5 rounded-lg border transition cursor-pointer shrink-0 ${
+                      className={`p-1.5 rounded-lg border transition cursor-pointer disabled:opacity-30 disabled:cursor-default shrink-0 ${
                         inCompare
                           ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                           : 'bg-slate-900/70 text-slate-400 border-slate-700 hover:text-white'
                       }`}
-                      title="加入对比"
+                      disabled={!p.stats}
+                      title={!p.stats ? '暂无可比数据' : inCompare ? '移出对比' : '加入球员对比'}
                     >
-                      <GitCompareArrows className="w-3.5 h-3.5" />
+                      <Shuffle size={15} />
                     </button>
                   </div>
 
@@ -745,6 +755,15 @@ export function PlayersPage({
             );
           })}
         </div>
+      )}
+      {visible.length < filtered.length && (
+        <button
+          type="button"
+          onClick={() => setLimit((n) => n + 100)}
+          className="glass-card w-full rounded-xl py-3 text-sm font-semibold text-indigo-300 cursor-pointer"
+        >
+          加载更多 · 已显示 {visible.length} / {filtered.length} 人
+        </button>
       )}
     </div>
   );

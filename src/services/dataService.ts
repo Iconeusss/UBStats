@@ -10,8 +10,9 @@ import type {
   UnifiedTeam,
 } from '../types/basketball';
 
-const STORAGE_CUBAL_IMPORT_KEY = 'cubal_aubl_custom_cubal_rows_v1';
-const STORAGE_AUBL_LIVE_CACHE_KEY = 'cubal_aubl_live_season_cache_v1';
+const STORAGE_CUBAL_IMPORT_KEY = 'ubstats_custom_cubal_rows_v1';
+const LEGACY_CUBAL_IMPORT_KEY = 'cubal_aubl_custom_cubal_rows_v1';
+const STORAGE_AUBL_LIVE_CACHE_KEY = 'ubstats_live_season_cache_v1';
 
 const matchLogCache = new Map<string, MatchBoxScore[]>();
 let staticMatchLogsPromise: Promise<Record<string, MatchBoxScore[]> | null> | null = null;
@@ -134,7 +135,7 @@ function getClassYearRankFromText(text: string): number | null {
 
 function getAcademicStartYear(seasonKey?: string): number {
   if (seasonKey === '2026-27') return 2026;
-  if (seasonKey === '2026') return 2025;
+  if (seasonKey === '2026' || seasonKey === '2025-26') return 2025;
   if (seasonKey === '2025') return 2024;
   return 2025; // Default CUBAL 28th (2025-26)
 }
@@ -382,7 +383,9 @@ export async function loadInitialDatasets(): Promise<{
 
 export function getCustomCubalRows(): CubalImportRow[] {
   try {
-    const raw = localStorage.getItem(STORAGE_CUBAL_IMPORT_KEY);
+    const raw =
+      localStorage.getItem(STORAGE_CUBAL_IMPORT_KEY) ??
+      localStorage.getItem(LEGACY_CUBAL_IMPORT_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -393,10 +396,12 @@ export function getCustomCubalRows(): CubalImportRow[] {
 
 export function saveCustomCubalRows(rows: CubalImportRow[]): void {
   localStorage.setItem(STORAGE_CUBAL_IMPORT_KEY, JSON.stringify(rows));
+  localStorage.removeItem(LEGACY_CUBAL_IMPORT_KEY);
 }
 
 export function clearCustomCubalRows(): void {
   localStorage.removeItem(STORAGE_CUBAL_IMPORT_KEY);
+  localStorage.removeItem(LEGACY_CUBAL_IMPORT_KEY);
 }
 
 export function buildAublView(
@@ -508,36 +513,6 @@ export function buildAublView(
   return { teams, players, standings: season.standings };
 }
 
-function getLatestAublRowForPlayer(aubl: AublDataset, teamId: string, nameKey: string) {
-  for (const s of aubl.seasons) {
-    const sd = aubl.seasonData[s.key];
-    if (!sd) continue;
-    const hit = sd.playerStats.find(
-      (p) =>
-        p.teamId === teamId &&
-        (p.nameNative.replace(/\s+/g, '') === nameKey.replace(/\s+/g, '') ||
-          p.nameNative.includes(nameKey) ||
-          nameKey.includes(p.nameNative))
-    );
-    if (hit) return { row: hit, seasonLabel: s.label, seasonKey: s.key };
-  }
-  return null;
-}
-
-function getLatestAublRosterForTeam(aubl: AublDataset, teamId: string) {
-  const seen = new Map<string, { row: AublDataset['seasonData'][string]['playerStats'][number]; seasonLabel: string; seasonKey: string }>();
-  for (const s of aubl.seasons) {
-    const sd = aubl.seasonData[s.key];
-    if (!sd) continue;
-    for (const p of sd.playerStats) {
-      if (p.teamId === teamId && !seen.has(p.playerId)) {
-        seen.set(p.playerId, { row: p, seasonLabel: s.label, seasonKey: s.key });
-      }
-    }
-  }
-  return Array.from(seen.values());
-}
-
 export function buildCubalView(
   cubal: CubalDataset,
   aubl: AublDataset,
@@ -549,15 +524,18 @@ export function buildCubalView(
   const aublTeamMap = new Map<string, AublDataset['teams'][number]>();
   for (const t of aubl.teams) aublTeamMap.set(t.id, t);
 
-  const aublSeasonTotalsMap = new Map<string, Map<string, TeamTotals>>();
-  for (const s of aubl.seasons) {
-    const sd = aubl.seasonData[s.key];
-    if (sd) aublSeasonTotalsMap.set(s.key, computeTeamTotalsMap(sd.playerStats));
+  // Only fill profile fields for exact school/name matches. Stats and rosters stay league-specific.
+  const profileKey = (id: string, name: string) => `${id}::${name.replace(/\s+/g, '')}`;
+  const profiles = new Map<string, AublDataset['seasonData'][string]['playerStats'][number]>();
+  for (const season of aubl.seasons) {
+    for (const row of aubl.seasonData[season.key]?.playerStats ?? []) {
+      const key = profileKey(row.teamId, row.nameNative);
+      if (!profiles.has(key)) profiles.set(key, row);
+    }
   }
 
   const teamsMap = new Map<string, UnifiedTeam>();
   const players: UnifiedPlayer[] = [];
-  const usedPlayerKeys = new Set<string>();
 
   for (const ct of cubal.teams) {
     const aublTeam = ct.aublTeamId ? aublTeamMap.get(ct.aublTeamId) : undefined;
@@ -566,7 +544,7 @@ export function buildCubalView(
       league: 'cubal',
       nameZh: ct.nameZh,
       nameNative: ct.nameZh,
-      nameEn: ct.nameEn,
+      nameEn: ct.nameEn ?? '',
       shortCode: ct.shortCode,
       groupLabel: ct.division,
       city: ct.city,
@@ -579,49 +557,20 @@ export function buildCubalView(
       rankOrder: ct.rankOrder,
       honors: ct.honors,
       summary: ct.summary,
-      stats: null,
+      stats: ct.stats ?? null,
+      fixtures: ct.fixtures,
+      rosterPage: ct.rosterPage,
       standing: null,
       rosterCount: 0,
       avgAge: null,
     };
     teamsMap.set(ct.id, team);
 
-    // 1) Curated CUBAL players (enhanced with AUBL official profile/stats if matched)
     for (const cp of ct.players) {
-      const matchedAubl = ct.aublTeamId ? getLatestAublRowForPlayer(aubl, ct.aublTeamId, cp.name) : null;
-      const mergedStats: PlayerSeasonStats | null = matchedAubl
-        ? enrichPlayerStats(
-            matchedAubl.row.stats,
-            aublSeasonTotalsMap.get(matchedAubl.seasonKey)?.get(matchedAubl.row.teamId)
-          )
-        : cp.stats
-          ? {
-              games: cp.stats.games ?? null,
-              ppg: cp.stats.ppg ?? null,
-              rpg: cp.stats.rpg ?? null,
-              apg: cp.stats.apg ?? null,
-              spg: cp.stats.spg ?? null,
-              bpg: cp.stats.bpg ?? null,
-              fgPct: cp.stats.fgPct ?? null,
-              threePct: cp.stats.threePct ?? null,
-              ftPct: cp.stats.ftPct ?? null,
-              note: cp.stats.note,
-            }
-          : null;
-
-      const dedupKey = `${ct.id}::${cp.name.replace(/\s+/g, '')}`;
-      usedPlayerKeys.add(dedupKey);
-      if (matchedAubl) {
-        usedPlayerKeys.add(`${ct.id}::${matchedAubl.row.nameNative.replace(/\s+/g, '')}`);
-      }
-
-      const resolvedDob = cp.dob || matchedAubl?.row.dob || null;
-      const age = calcAgeNumber(resolvedDob);
-      const cy = resolveClassYear(cp.classYear, resolvedDob, matchedAubl?.seasonKey);
-
+      const bio = ct.aublTeamId ? profiles.get(profileKey(ct.aublTeamId, cp.name)) : undefined;
+      const dob = cp.dob ?? bio?.dob ?? null;
       players.push({
-        id: matchedAubl ? `cubal-linked:${ct.id}:${matchedAubl.row.playerId}` : `cubal:${ct.id}:${cp.name}`,
-        aublPlayerId: matchedAubl?.row.playerId,
+        id: `cubal:2025-26:${ct.id}:${cp.name}`,
         league: 'cubal',
         teamId: ct.id,
         teamNameZh: ct.nameZh,
@@ -630,75 +579,28 @@ export function buildCubalView(
         teamLogo: team.logo,
         groupLabel: ct.division,
         nameZh: cp.name,
-        nameNative: matchedAubl?.row.nameNative || cp.name,
-        nameEn: matchedAubl?.row.nameEn || cp.name,
-        headshot: matchedAubl?.row.headshot || null,
-        jerseyNumber: cp.jerseyNumber || matchedAubl?.row.jerseyNumber || null,
-        position: cp.position || matchedAubl?.row.position || null,
-        heightCm: cp.heightCm || matchedAubl?.row.heightCm || null,
-        weightKg: cp.weightKg || matchedAubl?.row.weightKg || null,
-        dob: resolvedDob,
-        age,
-        classYear: cy.classYear,
-        classYearEstimated: cy.classYearEstimated,
-        classYearRank: cy.classYearRank,
-        sourceTag: matchedAubl ? 'dual-linked' : 'cubal-report',
-        roleTag: cp.roleTag || null,
-        verifiedHighlight: cp.verifiedHighlight || null,
-        stats: mergedStats,
-        statsLabel: matchedAubl
-          ? `AUBL 官方联动（${matchedAubl.seasonLabel}）`
-          : cp.stats?.note || '公开战报整理',
-        seasonKey: matchedAubl?.seasonKey,
+        nameNative: cp.name,
+        nameEn: bio?.nameEn || cp.name,
+        headshot: bio?.headshot ?? null,
+        jerseyNumber: cp.jerseyNumber ?? null,
+        position: cp.position || bio?.position || null,
+        heightCm: cp.heightCm ?? bio?.heightCm ?? null,
+        weightKg: cp.weightKg ?? bio?.weightKg ?? null,
+        dob,
+        age: calcAgeNumber(dob),
+        ...resolveClassYear(cp.classYear, dob, '2025-26'),
+        sourceTag: cp.stats ? 'cubal-box' : 'cubal-roster',
+        roleTag: cp.roleTag,
+        verifiedHighlight: cp.verifiedHighlight,
+        stats: cp.stats ? enrichPlayerStats(cp.stats, ct.possessions) : null,
+        statsLabel: cp.stats ? '第 28 届全国赛 · 已收录场次' : '第 28 届男篮参赛公示',
+        matchLogs: cp.matchLogs,
+        seasonKey: '2025-26',
       });
-    }
-
-    // 2) Additional real roster members from AUBL official API for dual-league teams
-    if (ct.aublTeamId) {
-      const roster = getLatestAublRosterForTeam(aubl, ct.aublTeamId);
-      for (const { row, seasonLabel, seasonKey } of roster) {
-        const key = `${ct.id}::${row.nameNative.replace(/\s+/g, '')}`;
-        if (usedPlayerKeys.has(key)) continue;
-        usedPlayerKeys.add(key);
-
-        const age = calcAgeNumber(row.dob);
-        const cy = resolveClassYear(null, row.dob, seasonKey);
-
-        players.push({
-          id: `cubal-linked:${ct.id}:${row.playerId}`,
-          aublPlayerId: row.playerId,
-          league: 'cubal',
-          teamId: ct.id,
-          teamNameZh: ct.nameZh,
-          teamShortCode: ct.shortCode,
-          teamColor: team.primaryColor,
-          teamLogo: team.logo,
-          groupLabel: ct.division,
-          nameZh: row.nameNative,
-          nameNative: row.nameNative,
-          nameEn: row.nameEn,
-          headshot: row.headshot,
-          jerseyNumber: row.jerseyNumber,
-          position: row.position,
-          heightCm: row.heightCm,
-          weightKg: row.weightKg,
-          dob: row.dob,
-          age,
-          classYear: cy.classYear,
-          classYearEstimated: cy.classYearEstimated,
-          classYearRank: cy.classYearRank,
-          sourceTag: 'dual-linked',
-          roleTag: 'AUBL×CUBAL 双栖',
-          verifiedHighlight: `来自 AUBL 官方档案联动（${seasonLabel} 实测数据）`,
-          stats: enrichPlayerStats(row.stats, aublSeasonTotalsMap.get(seasonKey)?.get(row.teamId)),
-          statsLabel: `AUBL 官方联动（${seasonLabel}）`,
-          seasonKey,
-        });
-      }
     }
   }
 
-  // 3) Merge user-imported custom CUBAL rows from localStorage
+  // Keep locally imported rows separate from the published roster.
   for (const row of customRows) {
     if (!row.teamName || !row.name) continue;
     let team = Array.from(teamsMap.values()).find((t) => t.nameZh === row.teamName);
@@ -780,6 +682,7 @@ export function buildCubalView(
   for (const t of teamsMap.values()) {
     const teamPlayers = players.filter((p) => p.teamId === t.id);
     t.rosterCount = teamPlayers.length;
+    t.knownAges = teamPlayers.filter((p) => p.age != null).length;
     t.avgAge = calcAvgAge(teamPlayers);
   }
 

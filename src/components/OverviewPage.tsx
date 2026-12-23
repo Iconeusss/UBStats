@@ -1,4 +1,13 @@
-import { Award, ChevronRight, Flame, Info, Shield, Sparkles, Trophy, Users } from 'lucide-react';
+import {
+  ChevronRight,
+  Fire,
+  Info,
+  Insights,
+  Library,
+  Person,
+  SparkleFilled,
+  TrophyFilled,
+} from './Icons';
 import type {
   CubalDataset,
   LeagueId,
@@ -54,7 +63,7 @@ export function OverviewPage({
   onGoToTeams,
 }: OverviewPageProps) {
   const teamById = new Map(teams.map((t) => [t.id, t]));
-  const statsPlayers = players.filter((p) => p.stats && (p.stats.ppg ?? 0) > 0);
+  const statsPlayers = players.filter((p) => p.stats?.ppg != null && (league === 'aubl' || p.sourceTag === 'cubal-box'));
 
   return (
     <div className="space-y-6">
@@ -83,34 +92,34 @@ export function OverviewPage({
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
               {league === 'aubl'
                 ? '官方球员统计与联盟排行榜'
-                : '第28届全国强队档案与双栖数据总览'}
+                : '第 28 届一级联赛男篮 · 全国赛数据'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 max-w-2xl">
               {league === 'aubl'
                 ? '数据同步自 AUBL 官网（Sportradar 官方统计 API），覆盖亚洲顶尖高校队伍、完整个人场均/总计/投篮命中率与积分榜。'
-                : '结合 5 支 CUBAL×AUBL 双栖强队官方实时档案与第28届公开战报整理，绝不伪造场均小数，支持在数据中心自定义导入。'}
+                : `已收录全国 32 强的 ${cubalData.matchCount} 场比赛，球员场均按实际出场计算。`}
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
             <div className="rounded-xl bg-slate-900/75 border border-slate-800 px-3.5 py-2.5">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Shield className="w-3.5 h-3.5 text-amber-400" />
+                <Library size={15} className="text-amber-400" />
                 <span>收录球队</span>
               </div>
               <div className="text-xl font-black text-white tabular-nums mt-0.5">{teams.length}</div>
             </div>
             <div className="rounded-xl bg-slate-900/75 border border-slate-800 px-3.5 py-2.5">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Users className="w-3.5 h-3.5 text-sky-400" />
+                <Person size={15} className="text-sky-400" />
                 <span>收录球员</span>
               </div>
               <div className="text-xl font-black text-white tabular-nums mt-0.5">{players.length}</div>
             </div>
             <div className="rounded-xl bg-slate-900/75 border border-slate-800 px-3.5 py-2.5">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Flame className="w-3.5 h-3.5 text-emerald-400" />
-                <span>含场均数据</span>
+                <Fire size={15} className="text-emerald-400" />
+                <span>{league === 'cubal' ? '全国赛出场球员' : '含场均数据'}</span>
               </div>
               <div className="text-xl font-black text-white tabular-nums mt-0.5">
                 {statsPlayers.length}
@@ -118,7 +127,7 @@ export function OverviewPage({
             </div>
             <div className="rounded-xl bg-slate-900/75 border border-slate-800 px-3.5 py-2.5">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <SparkleFilled size={15} className="text-indigo-400" />
                 <span>同步日期</span>
               </div>
               <div className="text-xs font-bold text-slate-200 tabular-nums mt-2">
@@ -135,7 +144,7 @@ export function OverviewPage({
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-amber-400" />
+                <TrophyFilled size={18} className="text-amber-400" />
                 <span>赛季核心数据榜</span>
               </h2>
               <button
@@ -143,7 +152,7 @@ export function OverviewPage({
                 className="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-0.5 font-medium cursor-pointer"
               >
                 <span>查看全部球员</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight size={15} />
               </button>
             </div>
 
@@ -238,7 +247,7 @@ export function OverviewPage({
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <Award className="w-4 h-4 text-indigo-400" />
+                  <Insights size={18} className="text-indigo-400" />
                   <span>积分榜与近期战绩</span>
                 </h2>
                 <button
@@ -246,7 +255,7 @@ export function OverviewPage({
                   className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-0.5 font-medium cursor-pointer"
                 >
                   <span>查看全部球队</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
+                  <ChevronRight size={15} />
                 </button>
               </div>
               <div className="glass-card rounded-2xl overflow-hidden">
@@ -355,14 +364,14 @@ export function OverviewPage({
         <>
           {/* CUBAL Transparent Data Notice */}
           <div className="rounded-2xl bg-amber-500/10 border border-amber-500/25 px-4 py-3 text-xs text-amber-100/90 flex items-start gap-2.5">
-            <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <Info size={18} className="text-amber-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">{cubalData.dataDisclaimer}</p>
           </div>
 
           {/* CUBAL 28th Final Four Podium */}
           <section className="space-y-3">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-amber-400" />
+              <TrophyFilled size={18} className="text-amber-400" />
               <span>第 28 届 CUBAL 全国四强</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
@@ -403,11 +412,7 @@ export function OverviewPage({
                     </p>
                     <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
                       <span className="text-slate-400">收录球员 {t.rosterCount} 名</span>
-                      {t.cubalDual ? (
-                        <span className="text-indigo-300 font-semibold">已联动 AUBL 档案</span>
-                      ) : (
-                        <span className="text-amber-300/90 font-medium">查看详情 →</span>
-                      )}
+                      <span className="text-indigo-300 font-semibold">已收录 {t.stats?.games} 场</span>
                     </div>
                   </button>
                 );
@@ -415,19 +420,19 @@ export function OverviewPage({
             </div>
           </section>
 
-          {/* Dual-league Linked Stars */}
+          {/* National tournament scoring leaders */}
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span>CUBAL × AUBL 双栖强队实测数据榜（得分前 8）</span>
+                <SparkleFilled size={18} className="text-indigo-400" />
+                <span>全国赛场均得分前 8</span>
               </h2>
               <button
                 onClick={onGoToPlayers}
                 className="text-xs text-amber-400 hover:text-amber-300 flex items-center gap-0.5 font-medium cursor-pointer"
               >
                 <span>全部球员库</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight size={15} />
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -488,7 +493,7 @@ export function OverviewPage({
                     <div className="flex items-center justify-between">
                       <SourceBadge sourceTag={p.sourceTag} compact />
                       <span className="text-[10px] text-slate-500">
-                        {p.heightCm ? `${p.heightCm} cm` : '查看详情 →'}
+                        出场 {p.stats?.games} 场
                       </span>
                     </div>
                   </button>
@@ -499,7 +504,7 @@ export function OverviewPage({
           {/* 32-Team Regional Matrix */}
           <section className="space-y-3">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Shield className="w-4 h-4 text-sky-400" />
+              <Library size={18} className="text-sky-400" />
               <span>第 28 届全国 32 强分区矩阵</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">

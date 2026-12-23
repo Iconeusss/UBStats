@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import {
-  Activity,
-  Award,
   Calendar,
-  GitCompareArrows,
-  GraduationCap,
-  HelpCircle,
-  Loader2,
-  Ruler,
-  Scale,
-  WifiOff,
-  X,
-} from 'lucide-react';
+  Close,
+  CloudOffline,
+  Equalizer,
+  Info,
+  Refresh,
+  Shuffle,
+  Speed,
+  Star,
+  TrophyFilled,
+  UnfoldMore,
+} from './Icons';
 import type { AublDataset, MatchBoxScore, StatsViewMode, UnifiedPlayer } from '../types/basketball';
 import {
   computeRadarAxes,
@@ -46,12 +46,13 @@ export function PlayerDetailModal({
   onToggleCompare,
   onClose,
 }: PlayerDetailModalProps) {
-  const [matchLogs, setMatchLogs] = useState<MatchBoxScore[] | null>(null);
+  const [remoteLogs, setMatchLogs] = useState<MatchBoxScore[] | null>(null);
   const [logsLoading, setLogsLoading] = useState(false);
   const [logsError, setLogsError] = useState<string | null>(null);
   const [statsMode, setStatsMode] = useState<StatsViewMode>('basic');
 
   const st = player.stats;
+  const matchLogs = player.matchLogs ?? remoteLogs;
   const radarAxes = computeRadarAxes(player, allPlayersPool);
   const careerSeasons = player.aublPlayerId
     ? getPlayerAllAublSeasons(aublData, player.aublPlayerId)
@@ -91,7 +92,7 @@ export function PlayerDetailModal({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-4xl max-h-[92vh] bg-[#0e1628] border border-slate-700/80 rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden"
+        className="w-full sm:max-w-4xl max-h-[92vh] luminous-modal rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Dynamic Team-Colored Hero */}
@@ -102,7 +103,7 @@ export function PlayerDetailModal({
           }}
         >
           <div className="absolute top-4 right-4 flex items-center gap-2">
-            <button
+            {st ? <button
               onClick={() => onToggleCompare(player)}
               className={`px-3 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1.5 transition cursor-pointer ${
                 inCompare
@@ -110,15 +111,15 @@ export function PlayerDetailModal({
                   : 'bg-slate-900/75 text-slate-200 border-white/15 hover:border-amber-400/60'
               }`}
             >
-              <GitCompareArrows className="w-3.5 h-3.5" />
+              <Shuffle size={15} />
               <span>{inCompare ? '已在对比中' : '加入对比'}</span>
-            </button>
+            </button> : <span />}
             <button
               onClick={onClose}
               className="p-2 rounded-full bg-slate-900/75 hover:bg-slate-800 text-slate-300 border border-white/15 cursor-pointer"
               aria-label="关闭"
             >
-              <X className="w-4 h-4" />
+              <Close size={17} />
             </button>
           </div>
 
@@ -167,13 +168,13 @@ export function PlayerDetailModal({
                   </span>
                 </span>
                 <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-semibold">
-                  {player.position || '位置未标'} · {normalizePosGroup(player.position)}
+                  {player.position ? `${player.position} · ${normalizePosGroup(player.position)}` : '位置未标'}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-300 pt-1">
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                  <Calendar size={15} className="text-amber-400" />
                   <span>
                     年龄：
                     <strong className="text-white tabular-nums">
@@ -183,7 +184,7 @@ export function PlayerDetailModal({
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
+                  <Star size={15} className="text-emerald-400" />
                   <span>
                     年级：
                     <strong className="text-white">
@@ -195,11 +196,11 @@ export function PlayerDetailModal({
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Ruler className="w-3.5 h-3.5 text-sky-400" />
+                  <UnfoldMore size={15} className="text-sky-400" />
                   <span>身高：{player.heightCm ? `${player.heightCm} cm` : '—'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Scale className="w-3.5 h-3.5 text-indigo-400" />
+                  <Speed size={15} className="text-indigo-400" />
                   <span>体重：{player.weightKg ? `${player.weightKg} kg` : '—'}</span>
                 </span>
               </div>
@@ -212,7 +213,7 @@ export function PlayerDetailModal({
           {/* Verified Highlight / Role Tag for CUBAL */}
           {(player.roleTag || player.verifiedHighlight) && (
             <div className="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-4 flex items-start gap-3">
-              <Award className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <TrophyFilled size={18} className="text-amber-400 shrink-0 mt-0.5" />
               <div className="space-y-1 text-xs">
                 {player.roleTag && (
                   <div className="font-bold text-amber-300">{player.roleTag}</div>
@@ -224,8 +225,15 @@ export function PlayerDetailModal({
             </div>
           )}
 
-          {/* Core 8 Stat Boxes + Radar Chart */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          {player.sourceTag === 'cubal-box' && st?.note && <p className="text-xs leading-relaxed text-amber-300">{st.note}</p>}
+          {!st && (
+            <div className="rounded-xl border border-slate-700/60 p-4 text-sm leading-relaxed text-slate-300">
+              {player.sourceTag === 'cubal-roster'
+                ? '该球员已列入第 28 届男篮参赛公示名单。已收录的全国赛中暂无个人出场数据。'
+                : '暂无个人出场数据。'}
+            </div>
+          )}
+          {st && <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
             <div className="lg:col-span-7 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -373,12 +381,12 @@ export function PlayerDetailModal({
                         cls: 'text-slate-100',
                       },
                       { label: '总出场时间', unit: 'TOT MIN', val: st?.minutesTotalText || '—', cls: 'text-slate-200' },
-                      { label: '赛季总得分', unit: 'PTS', val: st?.points != null ? String(st.points) : '—', cls: 'text-amber-400' },
+                      { label: '累计得分', unit: 'PTS', val: st?.points != null ? String(st.points) : '—', cls: 'text-amber-400' },
                       { label: '场均前板', unit: 'OREB', val: fmtStat(st?.orebPg), cls: 'text-sky-300' },
                       { label: '场均后板', unit: 'DREB', val: fmtStat(st?.drebPg), cls: 'text-sky-400' },
                       { label: '场均失误', unit: 'TPG', val: fmtStat(st?.tpg), cls: 'text-orange-300' },
                       { label: '场均犯规', unit: 'FPG', val: fmtStat(st?.fpg), cls: 'text-slate-300' },
-                      { label: '赛季扣篮', unit: 'DNK', val: st?.dunks != null ? String(st.dunks) : '—', cls: 'text-purple-300' },
+                      { label: '累计扣篮', unit: 'DNK', val: st?.dunks != null ? String(st.dunks) : '—', cls: 'text-purple-300' },
                       { label: '两双次数', unit: 'DD', val: st?.doubleDouble != null ? String(st.doubleDouble) : '—', cls: 'text-emerald-300' },
                       {
                         label: '胜-负战绩',
@@ -448,7 +456,7 @@ export function PlayerDetailModal({
                     ].map((box) => (
                       <StatTooltip key={box.unit} statKey={box.statKey} className="w-full block">
                         <div className="relative w-full rounded-xl bg-slate-900/75 border border-slate-800 hover:border-amber-500/40 transition px-3 py-2.5 text-center cursor-help">
-                          <HelpCircle className="w-3 h-3 text-slate-600 absolute top-1.5 right-1.5" />
+                          <Info size={13} className="text-slate-500 absolute top-1.5 right-1.5" />
                           <div className="text-[10px] text-slate-500 font-semibold">{box.unit}</div>
                           <div className={`text-xl font-black tabular-nums mt-0.5 ${box.cls}`}>
                             {box.val}
@@ -470,7 +478,7 @@ export function PlayerDetailModal({
                       ].map((box) => (
                         <StatTooltip key={box.statKey} statKey={box.statKey} className="w-full block">
                           <div className="relative w-full rounded-xl bg-slate-950/60 border border-slate-800/80 hover:border-amber-500/40 transition py-2 cursor-help">
-                            <HelpCircle className="w-2.5 h-2.5 text-slate-600 absolute top-1.5 right-1.5" />
+                            <Info size={12} className="text-slate-500 absolute top-1.5 right-1.5" />
                             <div className={`text-lg font-black tabular-nums ${box.cls}`}>{box.val}</div>
                             <div className="text-[10px] text-slate-500">{box.label}</div>
                           </div>
@@ -515,7 +523,7 @@ export function PlayerDetailModal({
                 </div>
               )}
             </div>
-          </div>
+          </div>}
 
           {/* Career Multi-Season Table (AUBL) */}
           {careerSeasons.length > 0 && (
@@ -577,20 +585,20 @@ export function PlayerDetailModal({
           )}
 
           {/* Live Match Logs (Box Score) */}
-          {player.aublPlayerId && (
+          {(player.aublPlayerId || Boolean(player.matchLogs?.length)) && (
             <div className="space-y-2">
               <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                <span>逐场技术统计（Box Score）</span>
+                <Equalizer size={16} className="text-emerald-400" />
+                <span>{player.matchLogs ? `全国赛逐场统计 · ${player.matchLogs.length} 场` : '逐场技术统计（Box Score）'}</span>
               </h3>
               {logsLoading ? (
                 <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 flex items-center justify-center gap-2 text-xs text-slate-400">
-                  <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
+                  <Refresh size={16} className="animate-spin text-amber-400" />
                   <span>正在拉取逐场 Box Score...</span>
                 </div>
               ) : logsError ? (
                 <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 flex items-center gap-2 text-xs text-slate-400">
-                  <WifiOff className="w-4 h-4 text-amber-400 shrink-0" />
+                  <CloudOffline size={16} className="text-amber-400 shrink-0" />
                   <span>{logsError}</span>
                 </div>
               ) : matchLogs && matchLogs.length > 0 ? (
@@ -605,10 +613,12 @@ export function PlayerDetailModal({
                           <th className="py-2.5 px-2 font-semibold">MIN</th>
                           <th className="py-2.5 px-2 font-semibold">PTS</th>
                           <th className="py-2.5 px-2 font-semibold">REB</th>
+                          {player.matchLogs && <th className="py-2.5 px-2 font-semibold">前/后板</th>}
                           <th className="py-2.5 px-2 font-semibold">AST</th>
                           <th className="py-2.5 px-2 font-semibold">STL</th>
                           <th className="py-2.5 px-2 font-semibold">BLK</th>
                           <th className="py-2.5 px-2 font-semibold">TOV</th>
+                          {player.matchLogs && <th className="py-2.5 px-2 font-semibold">犯规</th>}
                           <th className="py-2.5 px-2 font-semibold">FG</th>
                           <th className="py-2.5 px-2 font-semibold">3P</th>
                           <th className="py-2.5 px-2 font-semibold">FT</th>
@@ -623,6 +633,7 @@ export function PlayerDetailModal({
                             </td>
                             <td className="py-2 px-2 text-left text-slate-200 font-medium whitespace-nowrap">
                               {log.opponentName || log.opponentCode}
+                              {log.starter && <span className="ml-1 text-[10px] text-amber-300">首发</span>}
                             </td>
                             <td className="py-2 px-2 whitespace-nowrap">
                               {log.result && (
@@ -638,13 +649,17 @@ export function PlayerDetailModal({
                               )}
                               <span className="text-slate-300">{log.scoreText}</span>
                             </td>
-                            <td className="py-2 px-2 text-slate-400">{log.minutesText}</td>
+                            <td className="py-2 px-2 text-slate-400">{log.timeUncertain ? '—' : log.minutesText}</td>
                             <td className="py-2 px-2 font-black text-amber-400">{log.points}</td>
                             <td className="py-2 px-2 text-sky-300">{log.rebounds}</td>
+                            {player.matchLogs && (
+                              <td className="py-2 px-2 text-slate-300">{log.oreb}/{log.dreb}</td>
+                            )}
                             <td className="py-2 px-2 text-indigo-300">{log.assists}</td>
                             <td className="py-2 px-2 text-emerald-300">{log.steals}</td>
                             <td className="py-2 px-2 text-purple-300">{log.blocks}</td>
                             <td className="py-2 px-2 text-slate-400">{log.turnovers}</td>
+                            {player.matchLogs && <td className="py-2 px-2 text-slate-300">{log.fouls}</td>}
                             <td className="py-2 px-2 text-slate-300">{log.fgText}</td>
                             <td className="py-2 px-2 text-slate-300">{log.threeText}</td>
                             <td className="py-2 px-2 text-slate-300">{log.ftText}</td>

@@ -14,14 +14,14 @@ const CONFIG: Record<
     shortLabel: '官方API',
     className: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   },
-  'dual-linked': {
-    label: 'AUBL×CUBAL 双栖联动',
-    shortLabel: '双栖联动',
+  'cubal-box': {
+    label: '全国赛 · 直播吧',
+    shortLabel: '全国赛',
     className: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
   },
-  'cubal-report': {
-    label: 'CUBAL 公开战报',
-    shortLabel: '公开战报',
+  'cubal-roster': {
+    label: '学体联公示名单',
+    shortLabel: '名单',
     className: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
   },
   'user-imported': {

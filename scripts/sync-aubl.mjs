@@ -208,12 +208,112 @@ async function fetchJson(endpoint) {
   return res.json();
 }
 
+const TEAM_PAGE_SLUGS = [
+  'city-university-of-macau',
+  'etugen-university',
+  'hakuoh-university',
+  'konkuk-university',
+  'korea-university',
+  'national-university-of-mongolia',
+  'nccu',
+  'nihon-university',
+  'nippon-sport-science-university',
+  'peking-university',
+  'perbanas-institute',
+  'shanghai-jiao-tong-university',
+  'taiyuan-university-of-technology',
+  'the-chinese-university-of-hong-kong',
+  'tsinghua-university',
+  'university-of-finance-and-economics',
+  'university-of-hong-kong',
+  'university-of-sydney',
+  'university-of-the-philippines',
+  'waseda-university',
+  'yonsei-university',
+  'zhejiang-university',
+];
+
+function normNameKey(str) {
+  return String(str || '').replace(/\s+/g, '').toLowerCase();
+}
+
+async function fetchWebflowHeadshots() {
+  const byPlayerId = new Map();
+  const byTeamAndName = new Map();
+  let cursor = 0;
+  let pagesOk = 0;
+
+  async function worker() {
+    while (true) {
+      const idx = cursor++;
+      if (idx >= TEAM_PAGE_SLUGS.length) return;
+      const slug = TEAM_PAGE_SLUGS[idx];
+      try {
+        const res = await fetch(`https://www.aubl.com/zh/teams/${slug}`, {
+          headers: { Accept: 'text/html' },
+        });
+        if (!res.ok) continue;
+        const html = await res.text();
+        pagesOk++;
+
+        // Each player card wrapper carries data-player-id and data-team right before <a ...><img src="..."><h3 ...>Name</h3></a>
+        const blockRe =
+          /<div[^>]*data-player-id="([^"]+)"[^>]*data-team="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi;
+        let m;
+        while ((m = blockRe.exec(html)) !== null) {
+          const pid = m[1].trim();
+          const tid = m[2].trim();
+          const inner = m[3];
+          const imgMatch = inner.match(/<img[^>]+src="(https:\/\/cdn\.prod\.website-files\.com\/[^"]+)"/i);
+          if (!imgMatch) continue;
+          const imgUrl = imgMatch[1].trim();
+          if (/placeholder/i.test(imgUrl)) continue;
+          if (pid && !byPlayerId.has(pid)) {
+            byPlayerId.set(pid, imgUrl);
+          }
+          const nameMatch = inner.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i);
+          if (tid && nameMatch) {
+            const cleanName = normNameKey(nameMatch[1].replace(/<[^>]+>/g, ''));
+            if (cleanName && !byTeamAndName.has(`${tid}::${cleanName}`)) {
+              byTeamAndName.set(`${tid}::${cleanName}`, imgUrl);
+            }
+          }
+        }
+      } catch {
+        // Non-fatal fallback scraper
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: 6 }, () => worker()));
+  console.log(
+    `  Webflow headshot fallback: fetched ${pagesOk}/${TEAM_PAGE_SLUGS.length} team pages -> ${byPlayerId.size} playerId hits, ${byTeamAndName.size} name hits`
+  );
+  return { byPlayerId, byTeamAndName };
+}
+
 async function main() {
   console.log('Syncing official AUBL data from', API_BASE);
-  const [rawTeams, rawPlayers] = await Promise.all([
+  const [rawTeams, rawPlayers, webflowHeads] = await Promise.all([
     fetchJson('/teams'),
     fetchJson('/players'),
+    fetchWebflowHeadshots(),
   ]);
+
+  const resolveHeadshot = (existing, pid, tid, nameNative, nameEn) => {
+    if (existing && !/placeholder/i.test(existing)) return { url: existing, filled: false };
+    const byId = pid ? webflowHeads.byPlayerId.get(pid) : null;
+    if (byId) return { url: byId, filled: true };
+    if (tid) {
+      const k1 = `${tid}::${normNameKey(nameNative)}`;
+      const k2 = `${tid}::${normNameKey(nameEn)}`;
+      const byName = webflowHeads.byTeamAndName.get(k1) || webflowHeads.byTeamAndName.get(k2);
+      if (byName) return { url: byName, filled: true };
+    }
+    return { url: null, filled: false };
+  };
+
+  let headshotsFilledFromWebflow = 0;
 
   const teamsMap = new Map();
   for (const t of rawTeams) {
@@ -224,6 +324,9 @@ async function main() {
   const profilesMap = new Map();
   for (const p of rawPlayers) {
     const norm = normalizePlayerProfile(p);
+    const res = resolveHeadshot(norm.headshot, norm.id, null, norm.nameNative, norm.nameEn);
+    if (res.filled) headshotsFilledFromWebflow++;
+    norm.headshot = res.url;
     profilesMap.set(norm.id, norm);
   }
 
@@ -275,12 +378,24 @@ async function main() {
       }
 
       const mergedProfile = profilesMap.get(pid);
+      const hRes = resolveHeadshot(
+        row.player.headshot || mergedProfile.headshot,
+        pid,
+        tid,
+        mergedProfile.nameNative,
+        mergedProfile.nameEn
+      );
+      if (hRes.url && !mergedProfile.headshot) {
+        mergedProfile.headshot = hRes.url;
+      }
+      if (hRes.filled) headshotsFilledFromWebflow++;
+
       playerStats.push({
         playerId: pid,
         teamId: tid,
         nameNative: mergedProfile.nameNative,
         nameEn: mergedProfile.nameEn,
-        headshot: row.player.headshot || mergedProfile.headshot || null,
+        headshot: hRes.url,
         jerseyNumber:
           row.player.jerseyNumber != null && row.player.jerseyNumber !== ''
             ? String(row.player.jerseyNumber)
@@ -377,6 +492,7 @@ async function main() {
   console.log(`\nSaved ${outPath} (${sizeKB} KB)`);
   console.log(`Total unique teams: ${output.teams.length}`);
   console.log(`Total unique player profiles: ${Object.keys(output.profiles).length}`);
+  console.log(`Headshots filled from AUBL website (Webflow): ${headshotsFilledFromWebflow}`);
 
   // Collect all unique playerIds across all seasons to pre-sync per-game Box Scores
   const uniquePlayerIds = new Set();

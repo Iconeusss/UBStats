@@ -2,7 +2,7 @@ export type LeagueId = 'aubl' | 'cubal';
 export type NavTab = 'overview' | 'teams' | 'players' | 'compare' | 'datacenter';
 export type StatsViewMode = 'basic' | 'full' | 'advanced';
 export type AublSeasonKey = '2026-27' | '2026' | '2025';
-export type DataSourceTag = 'aubl-official' | 'dual-linked' | 'cubal-report' | 'user-imported';
+export type DataSourceTag = 'aubl-official' | 'cubal-box' | 'cubal-roster' | 'user-imported';
 
 export interface SeasonMeta {
   key: string;
@@ -187,33 +187,47 @@ export interface AublDataset {
   >;
 }
 
+export interface CubalFixture {
+  fixtureId: string;
+  fixtureDate: string;
+  opponentName: string;
+  result: 'W' | 'L';
+  scoreText: string;
+  timeUncertain: boolean;
+}
+
 export interface CubalRawPlayer {
   name: string;
-  position: string | null;
-  jerseyNumber: string | null;
-  heightCm: number | null;
-  weightKg: number | null;
+  position?: string | null;
+  jerseyNumber?: string | null;
+  heightCm?: number | null;
+  weightKg?: number | null;
   dob?: string | null;
   classYear?: string | null;
   roleTag?: string | null;
   verifiedHighlight?: string | null;
-  stats: Partial<PlayerSeasonStats> | null;
+  stats: PlayerSeasonStats | null;
+  matchLogs?: MatchBoxScore[];
 }
 
 export interface CubalRawTeam {
   id: string;
   nameZh: string;
-  nameEn: string;
+  nameEn?: string;
   shortCode: string;
   division: string;
-  city: string;
+  city?: string;
   primaryColor: string;
   secondaryColor: string;
   rank28: string;
   rankOrder: number;
-  honors: string[];
-  aublTeamId: string | null;
-  summary: string;
+  honors?: string[];
+  aublTeamId?: string | null;
+  summary?: string;
+  rosterPage: number;
+  stats?: TeamSeasonStats;
+  possessions?: { minutesTotal: number; fga: number; fta: number; turnovers: number };
+  fixtures: CubalFixture[];
   players: CubalRawPlayer[];
 }
 
@@ -227,6 +241,7 @@ export interface CubalDataset {
   updatedAt: string;
   source: string;
   dataDisclaimer: string;
+  matchCount: number;
   brackets32: CubalBracketGroup[];
   teams: CubalRawTeam[];
 }
@@ -252,8 +267,11 @@ export interface UnifiedTeam {
   summary?: string;
   stats: TeamSeasonStats | null;
   standing: TeamStanding | null;
+  fixtures?: CubalFixture[];
+  rosterPage?: number;
   rosterCount: number;
   avgAge: number | null;
+  knownAges?: number;
 }
 
 export interface UnifiedPlayer {
@@ -284,11 +302,17 @@ export interface UnifiedPlayer {
   roleTag?: string | null;
   verifiedHighlight?: string | null;
   stats: PlayerSeasonStats | null;
-  statsLabel?: string; // e.g., "2026–27 官方赛季数据" or "AUBL官方联动数据"
+  statsLabel?: string;
+  matchLogs?: MatchBoxScore[];
   seasonKey?: string;
 }
 
 export interface MatchBoxScore {
+  timeUncertain?: boolean;
+  starter?: boolean;
+  oreb?: number;
+  dreb?: number;
+  fouls?: number;
   fixtureId: string;
   fixtureDate: string | null;
   opponentName: string;

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { MapPin, Shield, Users } from 'lucide-react';
+import { Library, Person, Place } from './Icons';
 import type { LeagueId, UnifiedTeam } from '../types/basketball';
 import { fmtPct, fmtStat } from '../services/dataService';
 import { TeamBadge } from './TeamBadge';
@@ -23,7 +23,11 @@ export function TeamsPage({ league, teams, globalSearch, onSelectTeam }: TeamsPa
   const filtered = useMemo(() => {
     const q = globalSearch.trim().toLowerCase();
     return teams.filter((t) => {
-      if (groupFilter !== 'ALL' && t.groupLabel !== groupFilter) return false;
+      if (groupFilter === '全国 32 强') {
+        if (!t.fixtures?.length) return false;
+      } else if (groupFilter !== 'ALL' && t.groupLabel !== groupFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         t.nameZh.toLowerCase().includes(q) ||
@@ -40,8 +44,8 @@ export function TeamsPage({ league, teams, globalSearch, onSelectTeam }: TeamsPa
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="text-lg font-black text-white flex items-center gap-2">
-            <Shield className="w-5 h-5 text-amber-400" />
-            <span>{league === 'aubl' ? 'AUBL 参赛球队' : 'CUBAL 核心强队档案'}</span>
+            <Library size={20} className="text-amber-400" />
+            <span>{league === 'aubl' ? 'AUBL 参赛球队' : 'CUBAL 一级联赛男篮'}</span>
           </h1>
           <p className="text-xs text-slate-400 mt-0.5">
             共 {filtered.length} 支球队 · 点击任意球队查看完整大名单与技术统计
@@ -60,7 +64,7 @@ export function TeamsPage({ league, teams, globalSearch, onSelectTeam }: TeamsPa
           >
             全部 ({teams.length})
           </button>
-          {groups.map((g) => (
+          {(league === 'cubal' ? ['全国 32 强', ...groups] : groups).map((g) => (
             <button
               key={g}
               onClick={() => setGroupFilter(g)}
@@ -109,10 +113,12 @@ export function TeamsPage({ league, teams, globalSearch, onSelectTeam }: TeamsPa
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-slate-400 truncate mt-0.5">{t.nameEn}</div>
+                  <div className="text-[11px] text-slate-400 truncate mt-0.5">{t.league === 'cubal'
+                    ? t.stats ? `全国赛已收录 ${t.stats.games} 场` : '暂无逐场统计'
+                    : t.nameEn}</div>
                   <div className="flex items-center gap-2 mt-1.5 text-[11px] text-slate-300">
                     <span className="inline-flex items-center gap-1">
-                      {t.flag ? <span>{t.flag}</span> : <MapPin className="w-3 h-3 text-slate-400" />}
+                      {t.flag ? <span>{t.flag}</span> : <Place size={14} className="text-slate-400" />}
                       <span>{t.city || t.groupLabel}</span>
                     </span>
                     {t.rankBadge && (
@@ -153,17 +159,17 @@ export function TeamsPage({ league, teams, globalSearch, onSelectTeam }: TeamsPa
                 </div>
               ) : (
                 <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                  {t.summary || '点击查看球队荣誉、球员档案与战报高光。'}
+                  {t.summary || '点击查看球队名单和球员资料。'}
                 </p>
               )}
 
               <div className="mt-auto pt-2 border-t border-slate-800/70 flex items-center justify-between text-[11px] text-slate-400">
                 <span className="inline-flex items-center gap-2">
                   <span className="inline-flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5" />
+                    <Person size={15} />
                     <span>收录 {t.rosterCount} 人</span>
                   </span>
-                  {t.avgAge != null && (
+                  {t.avgAge != null && (t.knownAges == null || t.knownAges === t.rosterCount) && (
                     <span className="text-slate-300 tabular-nums">
                       · 均龄 {t.avgAge.toFixed(1)}岁
                     </span>

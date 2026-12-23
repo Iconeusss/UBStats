@@ -57,12 +57,12 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/images\.dc\.connect\.sportradar\.com\/.*/i,
+            urlPattern: /^https:\/\/(images\.dc\.connect\.sportradar\.com|cdn\.prod\.website-files\.com)\/.*/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'sportradar-images',
+              cacheName: 'ubstats-images',
               expiration: {
-                maxEntries: 400,
+                maxEntries: 500,
                 maxAgeSeconds: 60 * 60 * 24 * 14,
               },
               cacheableResponse: {
@@ -74,7 +74,7 @@ export default defineConfig({
             urlPattern: /\/data\/.*\.json$/i,
             handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'league-datasets',
+              cacheName: 'ubstats-datasets',
               expiration: {
                 maxEntries: 10,
                 maxAgeSeconds: 60 * 60 * 24 * 7,
@@ -85,7 +85,7 @@ export default defineConfig({
             urlPattern: /\/api\/aubl\/.*/i,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'aubl-live-api',
+              cacheName: 'ubstats-live-api',
               networkTimeoutSeconds: 6,
               expiration: {
                 maxEntries: 120,
