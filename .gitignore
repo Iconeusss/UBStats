@@ -2,7 +2,8 @@
 node_modules/
 
 # Build output
-/dist/
+/dist
+/frontend/dist/
 dist-ssr/
 .vite/
 
@@ -23,3 +24,9 @@ pnpm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Local Python service
+__pycache__/
+*.pyc
+.venv/
+*.sqlite3*

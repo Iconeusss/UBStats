@@ -208,7 +208,7 @@ def collect_games(src, index, schools):
     return games, entries, shirts, totals
 
 
-def build(src):
+def build(src, output=None):
     seed = load(ROOT / 'scripts/cubal-profiles.json')
     index = load(src / 'CUBAL-2025-26-sources.json')
     schools = read_roster(src / 'CUBAL-2025-26-men.pdf')
@@ -254,7 +254,7 @@ def build(src):
                   source='中国学生体育联合会参赛公示 · 直播吧逐场技术统计',
                   dataDisclaimer='名单来自学体联公示。数据按直播吧已收录的全国赛场次汇总，只计实际出场。各队场次不同，不能代表完整赛季。部分年级按出生年月估算，缺失资料显示为 —。',
                   matchCount=len(index['games']), brackets32=seed['brackets32'], teams=teams)
-    output = ROOT / 'public/data/cubal-data.json'
+    output = output or ROOT / 'frontend/public/data/cubal-data.json'
     tmp = output.with_suffix('.tmp')
     tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf8')
     tmp.replace(output)
@@ -265,4 +265,6 @@ def build(src):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source_directory', type=Path)
-    build(parser.parse_args().source_directory)
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    build(args.source_directory, args.output)

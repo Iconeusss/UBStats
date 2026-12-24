@@ -1,11 +1,14 @@
 import fs from 'node:fs';
+import { scopeLogs } from './scope-aubl.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const outPath = path.join(rootDir, 'public', 'data', 'aubl-data.json');
-const matchesOutPath = path.join(rootDir, 'public', 'data', 'aubl-matches.json');
+const outputDir = process.env.UBSTATS_OUTPUT || path.join(rootDir, 'frontend', 'public', 'data');
+fs.mkdirSync(outputDir, { recursive: true });
+const outPath = path.join(outputDir, 'aubl-data.json');
+const matchesOutPath = path.join(outputDir, 'aubl-matches.json');
 
 const API_BASE = 'https://api.aubl.com/api/v1';
 
@@ -201,7 +204,7 @@ function normalizeTeamStats(st) {
 
 async function fetchJson(endpoint) {
   const url = `${API_BASE}${endpoint}`;
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  const res = await fetch(url, { signal: AbortSignal.timeout(18000), headers: { Accept: 'application/json' } });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} for ${url}`);
   }
@@ -497,6 +500,7 @@ async function main() {
   // Collect all unique playerIds across all seasons to pre-sync per-game Box Scores
   const uniquePlayerIds = new Set();
   for (const sk of Object.keys(seasonsData)) {
+    if (process.env.UBSTATS_ACTIVE_ONLY && seasonsData[sk].meta.status !== 'ongoing') continue;
     for (const row of seasonsData[sk].playerStats) {
       if (row.playerId) uniquePlayerIds.add(row.playerId);
     }
@@ -506,7 +510,7 @@ async function main() {
 
   const matchesByPlayer = {};
   let failedCount = 0;
-  let totalMatches = 0;
+
   let cursor = 0;
 
   const normalizeMatchRow = (item) => {
@@ -542,7 +546,7 @@ async function main() {
     }
 
     return {
-      fixtureId: String(item.fixtureId || item.fixtureDate || Math.random()),
+      fixtureId: String(item.fixtureId || item.fixtureDate || ''),
       fixtureDate: item.fixtureDate || null,
       opponentName: oppName,
       opponentCode: oppCode,
@@ -588,24 +592,18 @@ async function main() {
         });
       if (logs.length > 0) {
         matchesByPlayer[pid] = logs;
-        totalMatches += logs.length;
       }
     }
   }
 
   await Promise.all(Array.from({ length: 8 }, () => worker()));
 
-  const matchesOutput = {
-    syncedAt: output.syncedAt,
-    totalPlayers: Object.keys(matchesByPlayer).length,
-    totalMatches,
-    matchesByPlayer,
-  };
-
+  const matchesOutput = scopeLogs(output, matchesByPlayer);
+  if (!matchesOutput.totalMatches) throw new Error('No verified season match rows returned');
   fs.writeFileSync(matchesOutPath, JSON.stringify(matchesOutput), 'utf8');
   const mSizeKB = (fs.statSync(matchesOutPath).size / 1024).toFixed(1);
   console.log(
-    `Saved ${matchesOutPath} (${mSizeKB} KB) — ${matchesOutput.totalPlayers} players, ${totalMatches} matches, ${failedCount} failed`
+    `Saved ${matchesOutPath} (${mSizeKB} KB) — ${matchesOutput.totalPlayers} players, ${matchesOutput.totalMatches} match rows, ${failedCount} failed`
   );
 }
 
